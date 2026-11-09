@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Multi-Agents — Usine Logicielle Intelligente</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- En-tête Global -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="brand">
+                <span class="brand-icon">🤖</span>
+                <div class="brand-info">
+                    <h1 class="brand-title">Studio Multi-Agents de Développement Logiciel</h1>
+                    <p class="brand-tagline">Du cadrage au paquet : 6 agents spécialisés sous supervision avec rétroaction</p>
+                </div>
+            </div>
+            <div class="header-status">
+                <span class="status-indicator live"></span>
+                <span class="status-text">FastAPI & Orchestrateur Actifs</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Zone de Configuration & Saisie -->
+        <section class="studio-card prompt-card">
+            <div class="card-title-row">
+                <h2 class="card-heading">🎯 Définir le Projet Logiciel</h2>
+                <span class="badge-accent">IA Générative & Règles Métier</span>
+            </div>
+
+            <!-- Boutons d'exemples rapides -->
+            <div class="presets-row">
+                <span class="presets-label">Exemples rapides :</span>
+                <div class="presets-container" id="presetsList">
+                    <button class="preset-btn" data-preset="case_2">🌐 Site Web Agence</button>
+                    <button class="preset-btn" data-preset="case_1">🎓 API Gestion Étudiants</button>
+                    <button class="preset-btn" data-preset="case_3">📦 Inventaire E-Commerce</button>
+                    <button class="preset-btn" data-preset="case_4">🏢 Réservation Salles</button>
+                </div>
+            </div>
+
+            <div class="inputs-grid">
+                <div class="input-group">
+                    <label for="projectName" class="input-label">Nom du Projet</label>
+                    <input type="text" id="projectName" class="text-input" placeholder="Ex : site-web-agence" value="site-web-moderne">
+                </div>
+                <div class="input-group full-width">
+                    <label for="userPrompt" class="input-label">Description du Besoin Logiciel</label>
+                    <textarea id="userPrompt" class="textarea-input" rows="3" placeholder="Décrivez votre besoin : créer un site web vitrine, une API REST, un outil de gestion...">Créer un site web moderne et élégant pour une agence d'ingénierie logicielle avec section hero, catalogue de prestations, présentation d'équipe, et formulaire de contact interactif.</textarea>
+                </div>
+            </div>
+
+            <div class="actions-row">
+                <div class="options-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="saveDisk" checked>
+                        <span>Sauvegarder les artefacts sur le disque (`Documents/ai-dev/...`)</span>
+                    </label>
+                </div>
+                <button id="btnLaunch" class="btn btn-primary btn-large">
+                    <span class="btn-icon">🚀</span> Lancer l'Orchestration des 6 Agents
+                </button>
+            </div>
+        </section>
+
+        <!-- Pipeline Visuel Interactif (Les 6 étapes) -->
+        <section class="studio-card pipeline-card">
+            <div class="card-title-row">
+                <h2 class="card-heading">⚙️ Pipeline d'Orchestration & Agents Spécialisés</h2>
+                <div class="feedback-badge" id="feedbackBadge">
+                    <span class="feedback-icon">🔄</span> Rétroaction en Boucle Arrière : <strong>0</strong>
+                </div>
+            </div>
+
+            <div class="pipeline-grid">
+                <!-- Étape 1 : Cadrage -->
+                <div class="agent-node" id="node-cadrage">
+                    <div class="node-badge">1. Cadrage</div>
+                    <div class="node-avatar">📋</div>
+                    <h3 class="node-name">Agent Analyste</h3>
+                    <p class="node-role">Besoins & Spécifications</p>
+                    <div class="node-status" id="status-cadrage">En attente</div>
+                </div>
+
+                <div class="node-arrow">➔</div>
+
+                <!-- Étape 2 : Modèle -->
+                <div class="agent-node" id="node-modele">
+                    <div class="node-badge">2. Modèle</div>
+                    <div class="node-avatar">📐</div>
+                    <h3 class="node-name">Agent Architecte</h3>
+                    <p class="node-role">Modèles & Contrats d'API</p>
+                    <div class="node-status" id="status-modele">En attente</div>
+                </div>
+
+                <div class="node-arrow">➔</div>
+
+                <!-- Étape 3 : API -->
+                <div class="agent-node" id="node-api">
+                    <div class="node-badge">3. API</div>
+                    <div class="node-avatar">💻</div>
+                    <h3 class="node-name">Agent Développeur</h3>
+                    <p class="node-role">Code FastAPI & Serveur</p>
+                    <div class="node-status" id="status-api">En attente</div>
+                </div>
+
+                <div class="node-arrow">➔</div>
+
+                <!-- Étape 4 : Tests & Sécurité -->
+                <div class="agent-node" id="node-tests">
+                    <div class="node-badge">4. Tests & Sécu</div>
+                    <div class="node-avatar">🧪</div>
+                    <h3 class="node-name">Testeur & Sécurité</h3>
+                    <p class="node-role">Pytest & Audit OWASP</p>
+                    <div class="node-status" id="status-tests">En attente</div>
+                </div>
+
+                <div class="node-arrow">➔</div>
+
+                <!-- Étape 5 : Interface -->
+                <div class="agent-node" id="node-interface">
+                    <div class="node-badge">5. Interface</div>
+                    <div class="node-avatar">🌐</div>
+                    <h3 class="node-name">Agent UI</h3>
+                    <p class="node-role">Site Web & Dashboard</p>
+                    <div class="node-status" id="status-interface">En attente</div>
+                </div>
+
+                <div class="node-arrow">➔</div>
+
+                <!-- Étape 6 : Paquet -->
+                <div class="agent-node" id="node-paquet">
+                    <div class="node-badge">6. Paquet</div>
+                    <div class="node-avatar">📦</div>
+                    <h3 class="node-name">Agent DevOps</h3>
+                    <p class="node-role">Docker & Déploiement</p>
+                    <div class="node-status" id="status-paquet">En attente</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Résultats & Artefacts Générés -->
+        <section class="studio-card results-card" id="resultsSection" style="display: none;">
+            <!-- Métriques Clés -->
+            <div class="metrics-grid">
+                <div class="metric-box">
+                    <span class="metric-label">Statut Global</span>
+                    <span class="metric-value text-success" id="metricStatus">COMPLET</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-label">Boucles de Rétroaction</span>
+                    <span class="metric-value" id="metricRetries">0</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-label">Validation Pytest</span>
+                    <span class="metric-value text-success" id="metricTests">4/4 PASS</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-label">Audit Sécurité OWASP</span>
+                    <span class="metric-value text-info" id="metricSecurity">100/100</span>
+                </div>
+                <div class="metric-box full-box">
+                    <span class="metric-label">Emplacement du Projet Généré</span>
+                    <span class="metric-path" id="metricPath">C:\Users\anasm\Documents\...</span>
+                </div>
+            </div>
+
+            <!-- Onglets de Consultation des Artefacts -->
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="tab-website">🌐 Aperçu Direct du Site</button>
+                <button class="tab-btn" data-tab="tab-cadrage">1. Cadrage</button>
+                <button class="tab-btn" data-tab="tab-modele">2. Modèle</button>
+                <button class="tab-btn" data-tab="tab-api">3. Backend API</button>
+                <button class="tab-btn" data-tab="tab-tests">4. Tests & Sécurité</button>
+                <button class="tab-btn" data-tab="tab-ui">5. Code Interface</button>
+                <button class="tab-btn" data-tab="tab-devops">6. Paquet (DevOps)</button>
+                <button class="tab-btn" data-tab="tab-audit">📋 Journal d'Audit</button>
+            </div>
+
+            <div class="tabs-content">
+                <!-- Tab Aperçu Direct -->
+                <div class="tab-pane active" id="tab-website">
+                    <div class="iframe-container">
+                        <iframe id="websitePreview" title="Aperçu en direct du site web"></iframe>
+                    </div>
+                </div>
+
+                <!-- Tab Cadrage -->
+                <div class="tab-pane" id="tab-cadrage">
+                    <pre class="code-viewer" id="codeCadrage"></pre>
+                </div>
+
+                <!-- Tab Modèle -->
+                <div class="tab-pane" id="tab-modele">
+                    <pre class="code-viewer" id="codeModele"></pre>
+                </div>
+
+                <!-- Tab API -->
+                <div class="tab-pane" id="tab-api">
+                    <pre class="code-viewer" id="codeApi"></pre>
+                </div>
+
+                <!-- Tab Tests & Sécurité -->
+                <div class="tab-pane" id="tab-tests">
+                    <div class="two-columns">
+                        <div>
+                            <h4 class="subpane-title">Suite de Tests Pytest</h4>
+                            <pre class="code-viewer" id="codeTests"></pre>
+                        </div>
+                        <div>
+                            <h4 class="subpane-title">Audit Statique OWASP</h4>
+                            <pre class="code-viewer" id="codeSecurity"></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Interface Source -->
+                <div class="tab-pane" id="tab-ui">
+                    <pre class="code-viewer" id="codeInterface"></pre>
+                </div>
+
+                <!-- Tab DevOps -->
+                <div class="tab-pane" id="tab-devops">
+                    <pre class="code-viewer" id="codeDevOps"></pre>
+                </div>
+
+                <!-- Tab Audit -->
+                <div class="tab-pane" id="tab-audit">
+                    <div class="timeline" id="auditTimeline"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="footer-inner">
+            <span>Projet académique : <em>Développement et déploiement d'applications intelligentes</em> (Prof. A. Larhlimi)</span>
+            <span>Architecture : <strong>Cadrage ➔ Modèle ➔ API ➔ Tests ➔ Interface ➔ Paquet</strong></span>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

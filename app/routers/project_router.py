@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel, Field
 
@@ -30,6 +30,7 @@ class GenerationResponse(BaseModel):
     security_status: str
     output_path: str = ""
     summary: Dict[str, Any]
+    artifacts: Dict[str, Any] = Field(default_factory=dict)
 
 
 @router.get("/samples", summary="Récupérer les cas d'exemples de logiciels")
@@ -72,6 +73,16 @@ def generate_project(req: GenerationRequest):
             "fichiers_tests": list(final_state.get("test_code", {}).keys()),
             "fichiers_ui": list(final_state.get("interface_code", {}).keys()),
             "fichiers_devops": list(final_state.get("devops_config", {}).keys()),
+        },
+        artifacts={
+            "cadrage": final_state.get("cadrage", {}),
+            "modele": final_state.get("modele", {}),
+            "api_code": final_state.get("api_code", {}),
+            "test_code": final_state.get("test_code", {}),
+            "test_results": final_state.get("test_results", {}),
+            "security_audit": final_state.get("security_audit", {}),
+            "interface_code": final_state.get("interface_code", {}),
+            "devops_config": final_state.get("devops_config", {}),
+            "history": final_state.get("history", []),
         }
     )
-

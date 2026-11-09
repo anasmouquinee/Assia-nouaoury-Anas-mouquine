@@ -1,15 +1,20 @@
-"""Point d'entrée principal de l'API FastAPI (TP3)."""
+"""Point d'entrée principal de l'API FastAPI et de l'interface Studio (TP3 & TP5)."""
 from __future__ import annotations
 
+from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from datetime import datetime, timezone
 
 from app.routers.project_router import router as project_router
 
+STATIC_DIR = Path(__file__).resolve().parent / "static"
+STATIC_DIR.mkdir(parents=True, exist_ok=True)
+
 app = FastAPI(
     title="Système Multi-Agents de Développement Logiciel",
-    description="API orchestrant la collaboration d'agents spécialisés (Analyste, Architecte, Développeur, Testeur, Sécurité, DevOps).",
+    description="API et Studio Web orchestrant la collaboration des 6 agents spécialisés.",
     version="1.0.0",
 )
 
@@ -21,6 +26,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Routeur API pour la génération de projets
 app.include_router(project_router)
 
 
@@ -34,7 +40,10 @@ def health_check():
     }
 
 
+# Montage du Studio Web interactif (HTML5, Vanilla CSS, JS) à la racine
+app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="static")
+
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("app.main:app", host="127.0.0.1", port=8000, reload=True)
-
