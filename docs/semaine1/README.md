@@ -11,3 +11,4 @@ Binôme : **Anas Mouqine** (Membre A) & **Assia Nouaoury** (Membre B)
 | **2. Dataset** | **Assia Nouaoury** | Anas Mouqine | [`2-dataset.md`](2-dataset.md) + `../../data/sample/` |
 | **3. Maquette globale** | **Anas Mouqine** | Assia Nouaoury | [`3-maquette.md`](3-maquette.md) |
 | **4. Pipeline des tâches** | **Anas Mouqine** (Consolidation) | Assia Nouaoury | [`4-pipeline.md`](4-pipeline.md) |
+

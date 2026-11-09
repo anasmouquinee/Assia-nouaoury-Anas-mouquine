@@ -86,7 +86,7 @@ Documents/ai-dev/multiagent-software/
 ├── SPEC.md                      # This specification
 ├── CONSTRAINTS.md               # Quality and architectural guardrails
 ├── pyproject.toml               # Dependencies (FastAPI, LangGraph/StateEngine, Pytest, Streamlit)
-├── .env.example                 # LLM API keys (Gemini / Claude / OpenAI)
+├── .env.example                 # Local environment settings (HOST, PORT, MODEL_PATH)
 │
 ├── src/
 │   ├── __init__.py

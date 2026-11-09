@@ -10,7 +10,7 @@
 
 - **SOLID Principles**: Every agent has a single, unambiguous responsibility.
 - **KISS**: Strive for straightforward, self-documenting code. Do not introduce overly complex multi-agent frameworks when clean, typed state machines achieve the goal cleanly.
-- **DRY**: Shared logic (LLM invocation, schema validation, disk writes) resides in `core/` and `base_agent.py`.
+- **DRY**: Shared logic (model inference, schema validation, disk writes) resides in `models/` and `models/agents/base.py`.
 - **Low-Cardinality Logging**: Every agent step and handoff logs structured, stable messages (e.g. `logger.info("Agent Analyste finished Cadrage", extra={"stage": "cadrage"})`).
 
 ---
