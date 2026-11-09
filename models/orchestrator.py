@@ -112,13 +112,17 @@ class MultiAgentOrchestrator:
         api_dir = target_dir / "app"
         api_dir.mkdir(parents=True, exist_ok=True)
         for fname, content in state.get("api_code", {}).items():
-            (api_dir / fname).write_text(content, encoding="utf-8")
+            dest = api_dir / fname
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(content, encoding="utf-8")
 
         # 3. Tests
         tests_dir = target_dir / "tests"
         tests_dir.mkdir(parents=True, exist_ok=True)
         for fname, content in state.get("test_code", {}).items():
-            (tests_dir / fname).write_text(content, encoding="utf-8")
+            dest = tests_dir / fname
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(content, encoding="utf-8")
 
         # 4. Interface UI
         ui_dir = target_dir / "ui"

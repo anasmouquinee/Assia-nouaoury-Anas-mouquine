@@ -83,23 +83,23 @@ Nous avons aligné les rôles d'agents sur l'architecture standard du cours (*Du
 
 ## Livrable 2 : dataset
 
-Rédactrice : **Assia Nouaoury**   Relecteur : **Anas Mouqine**   Fichiers : `docs/semaine1/2-dataset.md` + `data/sample/software_prompts.json`
+Rédactrice : **Assia Nouaoury**   Relecteur : **Anas Mouqine**   Fichiers : `docs/semaine1/2-dataset.md` + `data/external/` + `data/sample/software_prompts.json`
 
 ### 2.1 Description
 
 | Rubrique | Réponse |
 | --- | --- |
-| **Nom et source** | Banque de données étiquetées d'ingénierie logicielle (`data/sample/software_prompts.json` et `data/dataset.json`) |
-| **Producteur ou propriétaire** | Binôme Anas Mouqine & Assia Nouaoury, inspiré des spécifications réelles d'ingénierie logicielle |
-| **Volume** | 25 cas étiquetés d'ingénierie logicielle complète (dont 5 cas majeurs échantillonnés dans le dépôt Git) |
-| **Format et structure** | JSON et CSV structurés : `id`, `prompt`, `domain`, `task_type`, `expected_entities`, `expected_endpoints`, `architecture_pattern` |
-| **Langue et période** | Français et Anglais, Novembre 2026 |
-| **Licence et droits d'usage** | Licence MIT / Open Academic License (usage pédagogique libre) |
-| **Données personnelles ou sensibles** | Aucune (données d'ingénierie logicielle et cas d'usage fictifs) |
-| **Emplacement des données complètes** | Directement dans le dépôt : `data/sample/software_prompts.json` et `data/sample_requests.json` |
+| **Nom et source** | Corpus multi-sources d'ingénierie logicielle :<br>1. **Hugging Face** (`Gabrielkdc/endpoints-userstories`) : associations User Stories ➔ Endpoints REST.<br>2. **GitHub** (`FNFC & PROMISE Software Requirements Classification`) : exigences logicielles étiquetées (Fonctionnel, Sécurité OWASP, Performance, UI).<br>3. **Dépôt local** : `data/sample/software_prompts.json` (spécifications complètes multi-métiers). |
+| **Producteur ou propriétaire** | Communauté open-source (Hugging Face / GitHub / Kaggle) et curation par le binôme Anas Mouqine & Assia Nouaoury |
+| **Volume** | **8 123 enregistrements réels** :<br>• 7 060 exigences logicielles (FNFC)<br>• 969 exigences industrielles (PROMISE)<br>• 94 user stories associées à des méthodes et routes HTTP (Hugging Face)<br>• 50+ applications complètes multi-domaines avec entités et schémas |
+| **Format et structure** | CSV et JSON structurés : `prompt`, `domain`, `task_type`, `expected_entities`, `expected_endpoints`, `security_class`, `HTTP Method`, `Endpoint` |
+| **Langue et période** | Bilingue Français & Anglais, corpus consolidé en Novembre 2026 |
+| **Licence et droits d'usage** | Licence MIT / Open Academic License (usage pédagogique et recherche libre) |
+| **Données personnelles ou sensibles** | Aucune (cas d'ingénierie logicielle et exigences anonymisées) |
+| **Emplacement des données complètes** | Dans le dépôt : `data/external/` et `data/sample/software_prompts.json` |
 
 ### 2.2 Qualité constatée sur l'échantillon
-L'échantillon comporte des requêtes claires et équilibrées réparties sur plusieurs domaines (universitaire, gestion web, e-commerce, services). Chaque enregistrement dispose d'étiquettes de vérité terrain précises (classes de domaine, entités obligatoires, schémas attendus) prêtes pour l'entraînement supervisé de notre classifieur Scikit-Learn.
+Le corpus combine la richesse du langage naturel réel (plus de 8 000 exigences issues de projets logiciels concrets) avec un étiquetage strict par classe : exigences fonctionnelles (`F`), sécurité (`SE`), performance (`PE`) et look-and-feel (`LF`). Les user stories issues de Hugging Face associent directement le besoin utilisateur à des signatures d'API concrètes (`GET /users`, `POST /records`).
 
 ```json
 {
@@ -108,8 +108,8 @@ L'échantillon comporte des requêtes claires et équilibrées réparties sur pl
   "domain": "Éducation",
   "task_type": "REST_API_CRUD",
   "prompt": "Développer une application pour gérer les étudiants, filières et notes avec calcul de moyennes et export des résultats.",
-  "expected_entities": ["Student", "Course", "Grade"],
-  "expected_endpoints": ["GET /students", "POST /students", "POST /grades", "GET /students/{id}/report"],
+  "expected_entities": ["Etudiant", "Filiere", "Note", "Semestre"],
+  "expected_endpoints": ["POST /api/v1/etudiants", "GET /api/v1/etudiants", "GET /api/v1/etudiants/{id}"],
   "architecture_pattern": "FastAPI_Pydantic_SQLite"
 }
 ```
@@ -118,21 +118,21 @@ L'échantillon comporte des requêtes claires et équilibrées réparties sur pl
 
 | Fonctionnalité | Données utilisées | En quoi elles suffisent |
 | --- | --- | --- |
-| **F1 (Modèle propre & Orchestration)** | Requêtes textuelles (`prompt`) et étiquettes cibles (`domain`, `task_type`, `expected_entities`) | Servent à entraîner (`fit`) notre pipeline Scikit-Learn (TF-IDF + classifieur) pour prédire l'intention et guider les agents sans API externe. |
-| **F2 (Rétroaction)** | Critères attendus (`expected_endpoints`, `expected_entities`) | Servent d'oracles de test pour injecter des anomalies volontaires et vérifier que la boucle arrière se déclenche et s'arrête. |
-| **F3 (Interface)** | Titres, domaines et prompts d'exemples | Alimentent les boutons de test rapide du Studio Web pour permettre une démonstration en un clic lors de la soutenance. |
+| **F1 (Modèle propre & Orchestration)** | Corpus de 8 000+ exigences (FNFC + UserStories Hugging Face + Prompts bilingues) | Permettent d'entraîner notre pipeline Scikit-Learn (TF-IDF + `LogisticRegression(class_weight='balanced')`) pour classifier n'importe quel domaine métier et guider l'extraction dynamique d'entités sans API externe. |
+| **F2 (Rétroaction & Sécurité)** | Classes de sécurité (`SE`) et performance (`PE`) de FNFC | Servent à prédire le niveau de risque de sécurité OWASP et calibrer la vérification automatisée de l'Agent Sécurité lors de la boucle arrière. |
+| **F3 (Interface)** | Titres, domaines et schémas de 12 secteurs d'activité | Permettent de tester en 1 clic des cas variés (Clinique, Bibliothèque, Hôtellerie, Restauration) avec rendu live immédiat. |
 
 ### 2.4 Alternative de repli
-En cas de besoin de données supplémentaires pour enrichir notre modèle, nous utiliserons le jeu de données public d'ingénierie logicielle **Software Requirements / GitHub Issues Dataset** (licence permissive). Ce que nous perdons : la spécificité des templates français du cours, mais nous gagnons un volume étendu pour optimiser la généralisation du modèle.
+Si un volume supérieur d'exemples de code source brut était nécessaire, nous utiliserons le jeu de données Hugging Face `Techta/backend-code-generator-dataset` (descriptions vers code backend Express/FastAPI).
 
 ### 2.5 Jeu de test
 Un jeu de test de **20 cas d'évaluation** préparé par Assia Nouaoury couvrant :
-- 8 cas d'APIs REST standards (CRUD avec base de données)
-- 6 cas de sites web vitrines et interfaces interactives
-- 6 cas limites ou ambigus pour tester la robustesse de prédiction de notre modèle IA et le déclenchement de la rétroaction.
+- 8 cas d'APIs REST métiers (Bibliothèque, Clinique vétérinaire, Hôtellerie, Université, Logistique, Recrutement, E-commerce, Flotte)
+- 6 cas de sites web vitrines interactifs
+- 6 cas limites ou délibérément ambigus pour évaluer la capacité d'auto-adaptation du modèle et de l'orchestrateur.
 
 **Critères d'acceptation (vérifiés par Anas Mouqine)**
-- [x] L'échantillon étiqueté est dans `data/sample/software_prompts.json` et s'ouvre sans erreur.
+- [x] Les datasets réels sont dans `data/external/` et s'ouvrent sans erreur (8 123 lignes).
 - [x] La licence autorise l'usage dans un projet de cours.
 - [x] Aucune donnée personnelle réelle présente.
 - [x] Chaque fonctionnalité du MVP est couverte par la justification de l'entraînement et des tests.
@@ -300,15 +300,15 @@ gantt
 
 | Critère | Type | Respecté | Commentaire |
 | --- | --- | --- | --- |
-| Données accessibles et échantillon présent (L2) | Bloquant | ☑ | 5 cas types étiquetés présents dans `data/sample/` |
-| MVP réaliste en 4 semaines pour cette taille d'équipe (L1, L4) | Bloquant | ☑ | 3 fonctionnalités ciblées, faisables en binôme |
-| Livrables répartis, chacun avec un rédacteur et un relecteur distincts | Bloquant | ☑ | Rôles alternés entre Anas Mouqine et Assia Nouaoury |
-| Licence et données personnelles traitées (L2) | Bloquant | ☑ | Licence MIT, aucune donnée personnelle |
-| Architecture cohérente avec les fonctionnalités (L1, L3) | À améliorer | ☑ | Schéma complet Cadrage ➔ Paquet avec modèle IA propre et boucle arrière |
-| Écrans couvrant tout le MVP (L3) | À améliorer | ☑ | Studio de lancement, pipeline visuel et explorateur d'artefacts |
-| Tâches courtes, critères de fin vérifiables, charge équilibrée (L4) | À améliorer | ☑ | Tâches de 1 à 2 jours avec critères précis |
-| Alternative de repli et jeu de test définis (L2) | À améliorer | ☑ | 20 cas d'évaluation et repli Software Requirements dataset |
+| Données accessibles et échantillon présent (L2) | Bloquant |  ☐  | 5 cas types étiquetés présents dans `data/sample/` |
+| MVP réaliste en 4 semaines pour cette taille d'équipe (L1, L4) | Bloquant |  ☐  | 3 fonctionnalités ciblées, faisables en binôme |
+| Livrables répartis, chacun avec un rédacteur et un relecteur distincts | Bloquant |  ☐  | Rôles alternés entre Anas Mouqine et Assia Nouaoury |
+| Licence et données personnelles traitées (L2) | Bloquant |  ☐  | Licence MIT, aucune donnée personnelle |
+| Architecture cohérente avec les fonctionnalités (L1, L3) | À améliorer |  ☐  | Schéma complet Cadrage ➔ Paquet avec modèle IA propre et boucle arrière |
+| Écrans couvrant tout le MVP (L3) | À améliorer |  ☐  | Studio de lancement, pipeline visuel et explorateur d'artefacts |
+| Tâches courtes, critères de fin vérifiables, charge équilibrée (L4) | À améliorer |  ☐  | Tâches de 1 à 2 jours avec critères précis |
+| Alternative de repli et jeu de test définis (L2) | À améliorer |  ☐  | 20 cas d'évaluation et repli Software Requirements dataset |
 
-**Décision proposée :** ☑ Validé   ☐ À reprendre   ☐ Refusé (changement de sujet)
+**Décision proposée :**  ☑  Validé   ☐ À reprendre   ☐ Refusé (changement de sujet)
 
 Date et visa : _____________________

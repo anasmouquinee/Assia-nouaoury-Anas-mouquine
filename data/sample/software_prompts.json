@@ -1,0 +1,52 @@
+[
+  {
+    "id": "CASE-01",
+    "title": "API de gestion des étudiants",
+    "domain": "Système d'information universitaire",
+    "task_type": "REST_API_CRUD",
+    "prompt": "Créer une API REST de gestion des étudiants avec gestion des filières, notes semestrielles, calcul automatique des moyennes et export des relevés de notes.",
+    "expected_entities": ["Etudiant", "Filiere", "Note", "Semestre"],
+    "expected_endpoints": ["POST /api/v1/items", "GET /api/v1/items", "GET /api/v1/items/{id}", "DELETE /api/v1/items/{id}"],
+    "architecture_pattern": "FastAPI_Pydantic_SQLite"
+  },
+  {
+    "id": "CASE-02",
+    "title": "Site Web d'agence d'ingénierie logicielle",
+    "domain": "Web & Services Cloud",
+    "task_type": "WEB_SHOWCASE",
+    "prompt": "Créer un site web moderne et élégant pour une agence d'ingénierie logicielle avec section hero, catalogue de prestations, présentation d'équipe et formulaire de contact interactif.",
+    "expected_entities": ["Service", "MessageContact", "Devis"],
+    "expected_endpoints": ["GET /", "GET /api/v1/items", "POST /api/v1/contact", "GET /api/v1/contact"],
+    "architecture_pattern": "FastAPI_HTML5_VanillaCSS"
+  },
+  {
+    "id": "CASE-03",
+    "title": "API de gestion des stocks e-commerce",
+    "domain": "Logistique & Vente en ligne",
+    "task_type": "REST_API_CRUD",
+    "prompt": "Créer une API de gestion d'inventaire avec produits, catégories, alertes de seuil critique et historique des mouvements d'entrée et sortie.",
+    "expected_entities": ["Produit", "Categorie", "MouvementStock", "AlerteStock"],
+    "expected_endpoints": ["POST /api/v1/items", "GET /api/v1/items", "PUT /api/v1/items/{id}", "DELETE /api/v1/items/{id}"],
+    "architecture_pattern": "FastAPI_Pydantic_SQLite"
+  },
+  {
+    "id": "CASE-04",
+    "title": "Système de réservation de salles de réunion",
+    "domain": "Facility Management",
+    "task_type": "REST_API_CRUD",
+    "prompt": "Créer une API de réservation de salles avec calendrier des disponibilités, gestion des capacités et détection automatique des conflits de créneaux.",
+    "expected_entities": ["Salle", "Reservation", "Utilisateur"],
+    "expected_endpoints": ["POST /api/v1/items", "GET /api/v1/items", "GET /api/v1/items/{id}"],
+    "architecture_pattern": "FastAPI_Pydantic_SQLite"
+  },
+  {
+    "id": "CASE-05",
+    "title": "API de suivi de candidatures RH",
+    "domain": "Ressources Humaines",
+    "task_type": "REST_API_CRUD",
+    "prompt": "Créer une API de suivi de recrutement permettant d'enregistrer des candidats, planifier des entretiens et changer le statut d'une candidature.",
+    "expected_entities": ["Candidat", "OffreEmploi", "Entretien"],
+    "expected_endpoints": ["POST /api/v1/items", "GET /api/v1/items", "PUT /api/v1/items/{id}"],
+    "architecture_pattern": "FastAPI_Pydantic_SQLite"
+  }
+]

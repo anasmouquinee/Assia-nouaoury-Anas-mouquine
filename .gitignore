@@ -17,6 +17,10 @@ models/*
 data/*
 !data/.gitkeep
 !data/*.json
+!data/external/
+!data/external/*
+!data/sample/
+!data/sample/*
 mlruns/
 mlflow.db
 
