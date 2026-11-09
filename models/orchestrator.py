@@ -124,10 +124,19 @@ class MultiAgentOrchestrator:
         ui_dir = target_dir / "ui"
         ui_dir.mkdir(parents=True, exist_ok=True)
         for fname, content in state.get("interface_code", {}).items():
-            (ui_dir / fname).write_text(content, encoding="utf-8")
+            file_dest = ui_dir / fname
+            file_dest.parent.mkdir(parents=True, exist_ok=True)
+            file_dest.write_text(content, encoding="utf-8")
+
+            # Si c'est un fichier public du site web, on le place aussi dans public/ à la racine du projet
+            if fname.startswith("public/"):
+                root_pub = target_dir / fname
+                root_pub.parent.mkdir(parents=True, exist_ok=True)
+                root_pub.write_text(content, encoding="utf-8")
 
         # 5. Paquet / DevOps
         for fname, content in state.get("devops_config", {}).items():
             (target_dir / fname).write_text(content, encoding="utf-8")
 
         return target_dir
+

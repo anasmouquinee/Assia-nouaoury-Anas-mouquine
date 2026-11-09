@@ -34,3 +34,4 @@ Exécution de code non sécurisé dans l'environnement hôte ; un bac à sable (
 
 ## Approche écartée et pourquoi (facultatif)
 Un orchestrateur piloté par LLM non contraint a été écarté car il introduit de l'indéterminisme dans le routage d'erreurs et des risques de boucles infinies non maîtrisées.
+

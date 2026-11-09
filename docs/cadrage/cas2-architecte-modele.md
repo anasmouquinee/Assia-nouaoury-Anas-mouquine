@@ -34,3 +34,4 @@ Conception accidentelle de schémas stockant des mots de passe en clair ou expos
 
 ## Approche écartée et pourquoi (facultatif)
 Le modèle génératif seul sans documentation de référence a été écarté pour éviter les hallucinations sur les versions de bibliothèques et les syntaxes obsolètes.
+

@@ -7,12 +7,18 @@
   },
   {
     "id": "case_2",
+    "title": "Site Web Moderne & Vitrine Interactive",
+    "prompt": "Créer un site web moderne et élégant pour une agence d'ingénierie logicielle avec section hero, catalogue de prestations, présentation d'équipe, et formulaire de contact interactif.",
+    "category": "Full-Stack Web"
+  },
+  {
+    "id": "case_3",
     "title": "API de gestion des stocks e-commerce",
     "prompt": "Créer une API de gestion d'inventaire avec produits, catégories, alertes de seuil critique et historique des mouvements de stock.",
     "category": "Logistics & E-Commerce"
   },
   {
-    "id": "case_3",
+    "id": "case_4",
     "title": "API de réservation de salles de réunion",
     "prompt": "Créer une API de réservation de salles avec détection automatique des conflits de créneaux et notifications par email.",
     "category": "Facility Management"

@@ -74,3 +74,4 @@ def generate_project(req: GenerationRequest):
             "fichiers_devops": list(final_state.get("devops_config", {}).keys()),
         }
     )
+

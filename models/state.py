@@ -26,3 +26,4 @@ class ProjectState(TypedDict, total=False):
     max_retries: int               # Plafond anti-boucle infinie
     history: List[Dict[str, Any]]  # Journal d'audit chronologique
     errors: List[str]              # Diagnostics actifs
+

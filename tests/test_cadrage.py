@@ -62,3 +62,4 @@ def test_justification_cites_at_least_two_criteria(cadrage_dir: Path):
         assert len(cited) >= 2, (
             f"{fiche.name} : la justification doit citer au moins deux critères parmi {CRITERIA}, trouvé : {cited}"
         )
+

@@ -34,3 +34,4 @@ Risque d'injection de prompt malveillant dans la requête utilisateur ou de fuit
 
 ## Approche écartée et pourquoi (facultatif)
 Les règles métier pures ont été écartées car elles sont incapables d'interpréter la richesse sémantique des requêtes utilisateurs formulées librement en langage naturel.
+

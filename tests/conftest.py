@@ -10,3 +10,4 @@ def root() -> Path:
 @pytest.fixture(scope="session")
 def cadrage_dir(root: Path) -> Path:
     return root / "docs" / "cadrage"
+

@@ -115,8 +115,24 @@ if start_generation:
                 st.json(final_state.get("security_audit", {}))
 
         with tab_ui:
+            # Rendu visuel direct si le site web HTML est présent
+            if "public/index.html" in final_state.get("interface_code", {}):
+                st.subheader("🌐 Aperçu Visuel Direct du Site Web")
+                html_raw = final_state["interface_code"]["public/index.html"]
+                css_raw = final_state["interface_code"].get("public/styles.css", "")
+                js_raw = final_state["interface_code"].get("public/app.js", "")
+                
+                # Assemblage inline pour aperçu Streamlit sécurisé
+                inline_preview = html_raw.replace('<link rel="stylesheet" href="styles.css">', f"<style>{css_raw}</style>")
+                inline_preview = inline_preview.replace('<script src="app.js"></script>', f"<script>{js_raw}</script>")
+                st.components.v1.html(inline_preview, height=650, scrolling=True)
+                st.divider()
+
+            st.subheader("Code Source de l'Interface")
             for fname, code in final_state.get("interface_code", {}).items():
-                st.code(code, language="python")
+                st.write(f"**Fichier : `{fname}`**")
+                lang = "html" if fname.endswith(".html") else "css" if fname.endswith(".css") else "javascript" if fname.endswith(".js") else "python"
+                st.code(code, language=lang)
 
         with tab_pkg:
             for fname, code in final_state.get("devops_config", {}).items():
@@ -125,3 +141,4 @@ if start_generation:
 
         with tab_log:
             st.dataframe(final_state.get("history", []), use_container_width=True)
+

@@ -118,3 +118,4 @@ multiagent-software/
 | **Auteur** | Anas M |
 | **Niveau** | Très avancé |
 | **Mécanismes Clés** | Supervision, état partagé, protocole inter-agents, rétroaction en boucle arrière, qualité finale |
+

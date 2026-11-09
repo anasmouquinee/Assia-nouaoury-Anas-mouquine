@@ -33,3 +33,4 @@ def test_requirements_pins_versions(root: Path):
 def test_gitignore_contains(root: Path, pattern):
     content = (root / ".gitignore").read_text(encoding="utf-8")
     assert pattern in content, f".gitignore doit contenir {pattern}"
+

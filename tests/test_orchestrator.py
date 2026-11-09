@@ -41,3 +41,4 @@ def test_artifacts_saving_to_disk(tmp_path: Path):
     assert (saved_dir / "ui" / "ui_app.py").is_file()
     assert (saved_dir / "Dockerfile").is_file()
     assert (saved_dir / "docker-compose.yml").is_file()
+
