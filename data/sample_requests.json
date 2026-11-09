@@ -1,0 +1,20 @@
+[
+  {
+    "id": "case_1",
+    "title": "API de gestion des étudiants",
+    "prompt": "Créer une API REST de gestion des étudiants avec gestion des filières, notes semestrielles, calcul de moyennes et export des relevés de notes.",
+    "category": "Academic Management"
+  },
+  {
+    "id": "case_2",
+    "title": "API de gestion des stocks e-commerce",
+    "prompt": "Créer une API de gestion d'inventaire avec produits, catégories, alertes de seuil critique et historique des mouvements de stock.",
+    "category": "Logistics & E-Commerce"
+  },
+  {
+    "id": "case_3",
+    "title": "API de réservation de salles de réunion",
+    "prompt": "Créer une API de réservation de salles avec détection automatique des conflits de créneaux et notifications par email.",
+    "category": "Facility Management"
+  }
+]
