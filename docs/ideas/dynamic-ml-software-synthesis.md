@@ -54,3 +54,4 @@ Jusqu'à présent, le système multi-agents souffrait d'un problème majeur de g
 - Pas d'appel vers des LLMs fermés ou payants (OpenAI, Gemini API, Claude) pour respecter la consigne académique du cours.
 - Pas de base de données relationnelle lourde (PostgreSQL/Oracle) en production cloud : SQLite et in-memory store avec sérialisation JSON suffisent amplement pour le MVP.
 - Pas de framework CSS lourd (Tailwind, Bootstrap) : respect strict de la règle "Readability and Order" avec Vanilla CSS et variables `:root`.
+
