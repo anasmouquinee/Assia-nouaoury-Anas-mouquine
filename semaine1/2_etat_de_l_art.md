@@ -152,3 +152,4 @@ Après analyse comparative de LangGraph, CrewAI et AutoGen, nous avons fait le c
 | **Validation du Code** | **Sandbox pytest + Audit OWASP + AST** | Exécution non contrôlée | Aucun code généré n'est validé sans tests unitaires et vérification des failles d'injection. |
 | **Interface Utilisateur** | **Pur Vanilla CSS (variables `:root`) + HTML5 + Streamlit** | Tailwind CSS, React lourd | Respect absolu de la règle du projet, pas de dépendance npm superflue, rapidité et clarté. |
 | **Déploiement** | **Docker multi-stage + Compose + GitHub Actions** | Kubernetes managé | Léger, reproductible, vérifiable sur poste standard. |
+

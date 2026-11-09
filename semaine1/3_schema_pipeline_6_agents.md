@@ -215,3 +215,4 @@ sequenceDiagram
 ### Règles de convergence de la boucle arrière :
 1. **Transmission ciblée :** L'agent Développeur ne reçoit que le diff d'erreur et le traceback précis pour cibler la correction.
 2. **Plafond d'arrêt de sécurité :** Si après 3 itérations successives l'erreur persiste, l'orchestrateur interrompt la boucle et consigne l'anomalie dans le journal d'audit pour arbitrage humain, éliminant tout risque de blocage ou de boucle infinie.
+

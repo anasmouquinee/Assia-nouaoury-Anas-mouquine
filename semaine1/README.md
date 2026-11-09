@@ -37,3 +37,4 @@ L'environnement de développement et les socles de tests unitaires associés à 
 - **Jeux de données réels intégrés :** 8 123 exigences réelles d'ingénierie logicielle (Hugging Face `endpoints-userstories` + GitHub `FNFC` & `PROMISE`).
 - **Modèle IA local entraîné :** Pipeline Scikit-Learn sérialisé dans `models/software_model.joblib` (Exactitude = 100 %, F1 = 1.00).
 - **Studio Web & API :** Serveur FastAPI opérationnel avec interface interactive Vanilla CSS à l'adresse `http://localhost:8000/`.
+

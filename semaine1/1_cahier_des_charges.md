@@ -98,3 +98,4 @@ Dans la pratique industrielle actuelle, ce cycle génère d'importantes friction
 - [x] **Démontrabilité :** Chaque fonctionnalité F1, F2, F3 dispose d'une procédure de démonstration vérifiable.
 - [x] **Règle de style respectée :** L'interface n'utilise aucun framework CSS externe (Tailwind/Bootstrap) et repose exclusivement sur des variables `:root` Vanilla CSS.
 - [x] **Zéro dépendance LLM payante :** Le modèle IA fonctionne 100 % en local sur le jeu de données d'entraînement.
+
