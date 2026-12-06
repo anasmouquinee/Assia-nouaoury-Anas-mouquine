@@ -339,7 +339,12 @@ docker compose up --build -d
 Le projet dispose également d'un paquet Python (\nolinkurl{pyproject.toml}, roue \texttt{.whl}) et d'un installateur Windows Inno Setup 6 (\nolinkurl{dist/MultiAgentStudio-Setup-1.0.0.exe}).
 
 \subsection{Suivi des expériences et des données}
-MLflow et DVC : \textbf{non utilisés}. L'historique d'évaluation et les échantillons corrigés sont suivis directement en JSON versionnable via \texttt{AutoLearningEngine} (\nolinkurl{data/active_learning_history.json}) et le script \nolinkurl{scripts/train.py}, avec sérialisation déterministe dans \nolinkurl{models/software_model.joblib}.
+\textbf{MLflow} et \textbf{DVC} sont intégrés au cycle d'entraînement :
+\begin{itemize}
+  \item \textbf{MLflow} (\nolinkurl{scripts/train.py}, expérience \texttt{multiagent-software-factory}) : enregistrement automatique des hyperparamètres (\texttt{ngram\_range}, \texttt{c\_param}, \texttt{max\_features}, taille du corpus), des métriques de validation croisée et holdout (\texttt{cv\_macro\_f1}, \texttt{holdout\_model\_acc}, \texttt{holdout\_analyste\_acc}, \texttt{holdout\_domain\_acc}, \texttt{holdout\_capability\_f1}, \texttt{holdout\_security\_acc}) et de l'artefact \nolinkurl{models/software_model.joblib} dans \nolinkurl{mlruns/}.
+  \item \textbf{DVC} (\nolinkurl{dvc.yaml}) : orchestration reproductible de l'étape \texttt{train} (\texttt{dvc repro}) liant les dépendances (\nolinkurl{scripts/train.py}, \nolinkurl{models/classifier.py}, \nolinkurl{data/sample/}, \nolinkurl{data/external/}, \nolinkurl{data/eval/holdout_prompts.json}) à la sortie versionnée \nolinkurl{models/software_model.joblib}.
+\end{itemize}
+L'historique d'auto-apprentissage reste également suivi en JSON via \texttt{AutoLearningEngine} (\nolinkurl{data/active_learning_history.json}).
 
 % ==============================================================================
 % 7. ÉVALUATION

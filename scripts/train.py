@@ -750,6 +750,37 @@ def evaluate_and_retrain_loop():
         for err in holdout_metrics["analyste_errors"][:10]:
             print(f"      - {err}")
     print("=" * 78)
+
+    try:
+        import mlflow
+
+        mlruns_dir = (BASE_DIR / "mlruns").resolve()
+        mlflow.set_tracking_uri(mlruns_dir.as_uri())
+        mlflow.set_experiment("multiagent-software-factory")
+        with mlflow.start_run(run_name=best["cand"]["name"]):
+            mlflow.log_params({
+                "champion_name": best["cand"]["name"],
+                "ngram_range": str(best["cand"]["ngram"]),
+                "sublinear_tf": best["cand"]["sublinear_tf"],
+                "c_param": best["cand"]["c_param"],
+                "max_features": best["cand"]["max_features"],
+                "num_samples": len(prompts),
+            })
+            mlflow.log_metrics({
+                "cv_macro_f1": best["mean_f1"],
+                "cv_accuracy": best["mean_acc"],
+                "holdout_model_acc": holdout_metrics["model_acc"],
+                "holdout_model_f1": holdout_metrics["model_f1"],
+                "holdout_analyste_acc": holdout_metrics["analyste_acc"],
+                "holdout_domain_acc": holdout_metrics["domain_acc"],
+                "holdout_capability_f1": holdout_metrics["capability_f1"],
+                "holdout_security_acc": holdout_metrics["security_acc"],
+            })
+            mlflow.log_artifact(str(MODEL_PATH), artifact_path="model")
+        print(f"[✓] Run MLflow enregistré dans : {mlruns_dir}")
+    except ImportError:
+        print("[!] MLflow non installé — suivi d'expérience ignoré.")
+
     return champion_model
 
 

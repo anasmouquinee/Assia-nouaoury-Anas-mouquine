@@ -1,0 +1,13 @@
+stages:
+  train:
+    cmd: python scripts/train.py
+    deps:
+      - scripts/train.py
+      - models/classifier.py
+      - models/domain_profiles.py
+      - data/sample/
+      - data/external/
+      - data/eval/holdout_prompts.json
+    outs:
+      - models/software_model.joblib:
+          persist: true
