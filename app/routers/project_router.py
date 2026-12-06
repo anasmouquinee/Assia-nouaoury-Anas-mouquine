@@ -8,15 +8,17 @@ from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel, Field
 
 from models.orchestrator import MultiAgentOrchestrator
+from models.runtime_paths import get_bundle_root, get_workspace_root
 from models.state import ProjectState
 
 router = APIRouter(prefix="/api/projects", tags=["Projets Multi-Agents"])
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = get_bundle_root()
+WORKSPACE_ROOT = get_workspace_root()
 
 
 class GenerationRequest(BaseModel):
-    user_prompt: str = Field(..., min_length=5, description="Demande en langage naturel décrivant le logiciel")
-    project_name: str = Field("mon-projet-genere", min_length=2, description="Identifiant ou titre du projet")
+    user_prompt: str = Field(..., min_length=3, description="Demande en langage naturel décrivant le logiciel")
+    project_name: str = Field("", description="Identifiant ou titre du projet (vide pour auto-déduction)")
     save_to_disk: bool = Field(True, description="Enregistrer les fichiers générés dans le dossier output/")
 
 
@@ -54,7 +56,7 @@ def generate_project(req: GenerationRequest):
 
     output_path_str = ""
     if req.save_to_disk:
-        out_dir = orchestrator.save_artifacts_to_disk(final_state, ROOT)
+        out_dir = orchestrator.save_artifacts_to_disk(final_state, WORKSPACE_ROOT)
         output_path_str = str(out_dir)
 
     return GenerationResponse(

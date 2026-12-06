@@ -7,20 +7,26 @@
   },
   {
     "id": "case_2",
-    "title": "Site Web Moderne & Vitrine Interactive",
-    "prompt": "Créer un site web moderne et élégant pour une agence d'ingénierie logicielle avec section hero, catalogue de prestations, présentation d'équipe, et formulaire de contact interactif.",
-    "category": "Full-Stack Web"
+    "title": "Compteur de Lignes & Analyseur de Datasets",
+    "prompt": "make a website for calculating total of lines in a dataset with CSV preview and word count",
+    "category": "Data Science & Utilities"
   },
   {
     "id": "case_3",
-    "title": "API de gestion des stocks e-commerce",
-    "prompt": "Créer une API de gestion d'inventaire avec produits, catégories, alertes de seuil critique et historique des mouvements de stock.",
-    "category": "Logistics & E-Commerce"
+    "title": "Banc d'Essai d'Algorithmes de Tri Quicksort",
+    "prompt": "create a python algorithm to sort a list using quicksort and bubble sort with execution time metrics",
+    "category": "Algorithms & Performance"
   },
   {
     "id": "case_4",
-    "title": "API de réservation de salles de réunion",
-    "prompt": "Créer une API de réservation de salles avec détection automatique des conflits de créneaux et notifications par email.",
-    "category": "Facility Management"
+    "title": "Explorateur SQLite & Console de Requêtes SQL",
+    "prompt": "make a tool to query sqlite database and show tables with normalized 3NF relational schema",
+    "category": "Relational Databases & SQL"
+  },
+  {
+    "id": "case_5",
+    "title": "Site Web Moderne & Vitrine Interactive",
+    "prompt": "Créer un site web moderne et élégant pour une agence d'ingénierie logicielle avec section hero, catalogue de prestations, présentation d'équipe, et formulaire de contact interactif.",
+    "category": "Full-Stack Web"
   }
 ]

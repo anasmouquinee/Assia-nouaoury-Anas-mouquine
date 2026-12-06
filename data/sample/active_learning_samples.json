@@ -1,0 +1,236 @@
+[
+  {
+    "prompt": "Peux-tu créer une application web en Python avec Flask et une base de données SQLite pour présenter un portfolio interactif de mes projets de design ?",
+    "task_type": "WEB_SHOWCASE",
+    "architecture_pattern": "FastAPI_HTML5_VanillaCSS",
+    "domain": "Web & Communication Digitale",
+    "capabilities": ["has_sqlite_persistence", "has_search_filter"],
+    "security_tier": "standard_owasp",
+    "timestamp": "23:40:45"
+  },
+  {
+    "prompt": "Peux-tu développer une application web en Python avec une base de données SQLite pour présenter et filtrer mon portfolio de projets artistiques ?",
+    "task_type": "WEB_SHOWCASE",
+    "architecture_pattern": "FastAPI_HTML5_VanillaCSS",
+    "domain": "Web & Communication Digitale",
+    "capabilities": ["has_sqlite_persistence", "has_search_filter"],
+    "security_tier": "standard_owasp",
+    "timestamp": "23:40:47"
+  },
+  {
+    "prompt": "Peux-tu me créer une API REST en Python avec Flask et SQLite pour gérer un inventaire de produits avec les opérations CRUD de base ?",
+    "task_type": "REST_API_CRUD",
+    "architecture_pattern": "FastAPI_Pydantic_SQLite",
+    "domain": "Commerce & Gestion de Stocks",
+    "capabilities": ["has_sqlite_persistence"],
+    "security_tier": "standard_owasp",
+    "timestamp": "23:40:51"
+  },
+  {
+    "prompt": "Peux-tu m'aider à concevoir une base de données SQLite robuste avec des relations complexes pour suivre l'inventaire et les commandes d'une petite boutique ?",
+    "task_type": "SQL_RELATIONAL",
+    "architecture_pattern": "SQLite_3NF_Relational_Schema",
+    "domain": "Bases de Données Relationnelles & SQL",
+    "capabilities": ["has_sqlite_persistence"],
+    "security_tier": "standard_owasp",
+    "timestamp": "23:42:01"
+  },
+  {
+    "prompt": "Peux-tu m'aider à écrire un script Python pour analyser et agréger de grands ensembles de données financières stockées dans une base de données SQLite locale, en optimisant les performances des requêtes complexes ?",
+    "task_type": "ALGO_COMPUTE",
+    "architecture_pattern": "Python_Algorithmic_Module",
+    "domain": "Algorithmes & Calcul Haute Performance",
+    "capabilities": ["has_sqlite_persistence", "has_charts"],
+    "security_tier": "standard_owasp",
+    "timestamp": "23:42:06"
+  },
+  {
+    "prompt": "Peux-tu m'aider à écrire un script Python pour analyser un fichier CSV contenant des données de ventes, nettoyer les valeurs manquantes et stocker les résultats agrégés dans une base de données SQLite ?",
+    "task_type": "DATASET_ANALYZER",
+    "architecture_pattern": "FastAPI_DatasetEngine_VanillaUI",
+    "domain": "Data Science & Analyse de Données",
+    "capabilities": ["has_sqlite_persistence", "has_charts"],
+    "security_tier": "standard_owasp",
+    "timestamp": "23:42:08"
+  },
+  {
+    "prompt": "Bonjour, j'ai besoin d'aide pour concevoir une base de données SQLite robuste pour mon application de gestion de stock, incluant des requêtes complexes pour analyser les tendances de vente.",
+    "task_type": "SQL_RELATIONAL",
+    "architecture_pattern": "SQLite_3NF_Relational_Schema",
+    "domain": "Bases de Données Relationnelles & SQL",
+    "capabilities": ["has_sqlite_persistence", "has_charts"],
+    "security_tier": "standard_owasp",
+    "timestamp": "23:43:35"
+  },
+  {
+    "prompt": "Peux-tu m'aider à concevoir une base de données SQLite normalisée pour gérer les stocks et les commandes d'une petite boutique, avec des requêtes complexes pour analyser les meilleures ventes ?",
+    "task_type": "SQL_RELATIONAL",
+    "architecture_pattern": "SQLite_3NF_Relational_Schema",
+    "domain": "Bases de Données Relationnelles & SQL",
+    "capabilities": ["has_sqlite_persistence", "has_charts"],
+    "security_tier": "standard_owasp",
+    "timestamp": "00:50:09"
+  },
+  {
+    "prompt": "I need a FastAPI REST API for managing an e-commerce inventory system. It should use Pydantic for data validation and SQLite for persistence. Please include CRUD operations for products (name, description, price, stock quantity) and categories, with proper error handling and a clean database setup.",
+    "task_type": "REST_API_CRUD",
+    "architecture_pattern": "FastAPI_Pydantic_SQLite",
+    "domain": "Commerce & Gestion de Stocks",
+    "capabilities": ["has_sqlite_persistence"],
+    "security_tier": "standard_owasp",
+    "timestamp": "12:10:36"
+  },
+  {
+    "prompt": "Peux-tu créer une API REST avec FastAPI et SQLite pour gérer un inventaire e-commerce ? Il nous faut des modèles Pydantic pour la validation des données et les opérations CRUD de base (création, lecture, mise à jour, suppression) pour les produits et les catégories.",
+    "task_type": "REST_API_CRUD",
+    "architecture_pattern": "FastAPI_Pydantic_SQLite",
+    "domain": "Commerce & Gestion de Stocks",
+    "capabilities": ["has_sqlite_persistence"],
+    "security_tier": "standard_owasp",
+    "timestamp": "12:14:37"
+  },
+  {
+    "prompt": "Pouvez-vous créer une application Web interactive de calcul de prêt immobilier ? L'utilisateur doit pouvoir saisir le montant du capital emprunté, le taux d'intérêt annuel et la durée en années. L'interface doit afficher instantanément la mensualité estimée, le coût total du crédit ainsi qu'un tableau d'amortissement détaillé mois par mois.",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "capabilities": ["has_loan_amortization"],
+    "security_tier": "standard_owasp",
+    "timestamp": "12:17:28"
+  },
+  {
+    "prompt": "Pouvez-vous créer une application Web interactive de calcul de prêt immobilier ? L'utilisateur doit pouvoir saisir le montant du capital emprunté, le taux d'intérêt annuel et la durée en années. L'interface doit afficher instantanément la mensualité estimée, le coût total du crédit et inclure un tableau d'amortissement détaillé mois par mois.",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "capabilities": ["has_loan_amortization"],
+    "security_tier": "standard_owasp",
+    "timestamp": "12:19:04"
+  },
+  {
+    "prompt": "Peux-tu créer une API REST avec FastAPI et SQLite pour gérer un inventaire e-commerce ? Il nous faut des modèles Pydantic pour la validation des données et les opérations CRUD de base pour les produits (nom, description, prix, stock) et les catégories.",
+    "task_type": "REST_API_CRUD",
+    "architecture_pattern": "FastAPI_Pydantic_SQLite",
+    "domain": "Commerce & Gestion de Stocks",
+    "capabilities": ["has_sqlite_persistence"],
+    "security_tier": "standard_owasp",
+    "timestamp": "12:19:46"
+  },
+  {
+    "prompt": "Hey team, we need a modern, sleek landing page for our new boutique architecture firm called 'Atelier Minimal'. It should feature a full-screen hero video, an interactive masonry grid portfolio with smooth category filtering, an architectural process section with custom SVG icons, and a minimalist contact form with validation. Please use React, Tailwind CSS, and Framer Motion for some subtle scroll animations. Make sure it's fully responsive and looks stunning on mobile devices.",
+    "task_type": "WEB_SHOWCASE",
+    "architecture_pattern": "FastAPI_HTML5_VanillaCSS",
+    "domain": "Web & Communication Digitale",
+    "capabilities": ["has_search_filter", "has_contact_form"],
+    "security_tier": "standard_owasp",
+    "timestamp": "12:20:04"
+  },
+  {
+    "prompt": "Peux-tu créer une API REST avec FastAPI et SQLite pour gérer un inventaire de e-commerce ? Il faut pouvoir faire les opérations CRUD de base sur les produits (nom, description, prix, stock) avec validation Pydantic.",
+    "task_type": "REST_API_CRUD",
+    "architecture_pattern": "FastAPI_Pydantic_SQLite",
+    "domain": "Commerce & Gestion de Stocks",
+    "capabilities": ["has_sqlite_persistence"],
+    "security_tier": "standard_owasp",
+    "timestamp": "12:20:33"
+  },
+  {
+    "prompt": "Hey team, we need a modern, sleek portfolio website for our boutique architectural firm. It should feature a full-screen hero slider with stunning project imagery, an interactive filterable portfolio grid, an 'About Us' section with team bios, and a clean contact form with Google Maps integration. Please use React and Tailwind CSS, keeping the design minimalist, elegant, and fully responsive.",
+    "task_type": "WEB_SHOWCASE",
+    "architecture_pattern": "FastAPI_HTML5_VanillaCSS",
+    "domain": "Web & Communication Digitale",
+    "capabilities": ["has_search_filter", "has_contact_form"],
+    "security_tier": "standard_owasp",
+    "timestamp": "12:20:49"
+  },
+  {
+    "prompt": "Hey team, we need a modern, sleek showcase website for our new architecture studio 'Form & Space'. It should feature a minimalist dark-mode design, a full-screen hero section with a smooth background video or high-res image slider, an interactive portfolio grid with category filtering, a detailed project modal view, and a contact form with map integration. Please use React with Tailwind CSS and ensure it's fully responsive.",
+    "task_type": "WEB_SHOWCASE",
+    "architecture_pattern": "FastAPI_HTML5_VanillaCSS",
+    "domain": "Web & Communication Digitale",
+    "capabilities": ["has_search_filter", "has_contact_form"],
+    "security_tier": "standard_owasp",
+    "timestamp": "12:21:25"
+  },
+  {
+    "prompt": "Pouvez-vous créer une application Web interactive de calcul de prêt immobilier ? L'utilisateur doit pouvoir saisir le montant du capital emprunté, le taux d'intérêt annuel et la durée du prêt en années. L'interface doit afficher instantanément la mensualité estimée, ainsi qu'un tableau d'amortissement détaillé mois par mois indiquant la part du capital remboursé et celle des intérêts. Ajoutez un graphique simple pour visualiser l'évolution du capital restant dû.",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "capabilities": ["has_loan_amortization", "has_charts"],
+    "security_tier": "standard_owasp",
+    "timestamp": "12:27:13"
+  },
+  {
+    "prompt": "Hey, I need a modern, sleek portfolio website for my boutique architecture firm. It should feature a full-screen hero section with a sliding background image showcase, a masonry grid gallery for our completed projects with filter tabs (Residential, Commercial, Public), an interactive about us section with team bios, and a minimalist contact form with Google Maps integration. Please use Tailwind CSS and make it fully responsive with smooth page transitions.",
+    "task_type": "WEB_SHOWCASE",
+    "architecture_pattern": "FastAPI_HTML5_VanillaCSS",
+    "domain": "Web & Communication Digitale",
+    "capabilities": ["has_search_filter", "has_contact_form"],
+    "security_tier": "standard_owasp",
+    "timestamp": "12:28:51"
+  },
+  {
+    "prompt": "Hey team, we need a modern, sleek landing page and portfolio for our boutique interior architecture agency 'Atelier Lumen'. It needs to look very high-end with a dark theme, smooth scroll animations, a masonry grid showcasing our residential and commercial projects with a lightbox view, an 'About Us' section with team bios, and a functional contact form with validation. Please use React, Tailwind CSS, and Framer Motion for the animations. Make sure it's fully responsive and optimized for performance.",
+    "task_type": "WEB_SHOWCASE",
+    "architecture_pattern": "FastAPI_HTML5_VanillaCSS",
+    "domain": "Web & Communication Digitale",
+    "capabilities": ["has_contact_form"],
+    "security_tier": "standard_owasp",
+    "timestamp": "12:29:47"
+  },
+  {
+    "prompt": "Pouvez-vous créer une application Web interactive de calcul de prêt immobilier ? L'utilisateur doit pouvoir saisir le montant du capital emprunté, le taux d'intérêt annuel et la durée du prêt en années. L'outil doit afficher instantanément la mensualité estimée, le coût total du crédit ainsi qu'un tableau d'amortissement détaillé mois par mois.",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "capabilities": ["has_loan_amortization"],
+    "security_tier": "standard_owasp",
+    "timestamp": "12:30:10"
+  },
+  {
+    "prompt": "Pouvez-vous créer une application Web interactive de calcul de prêt immobilier ? L'utilisateur doit pouvoir saisir le montant du capital emprunté, le taux d'intérêt annuel et la durée en années. L'application doit calculer et afficher immédiatement la mensualité, le coût total du crédit et générer un tableau d'amortissement simple mois par mois.",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "capabilities": ["has_loan_amortization"],
+    "security_tier": "standard_owasp",
+    "timestamp": "12:30:27"
+  },
+  {
+    "prompt": "Peux-tu créer une API REST avec FastAPI et SQLite pour gérer un inventaire e-commerce ? Il nous faut des endpoints CRUD complets pour les produits (nom, description, prix, quantité en stock) avec validation des données via Pydantic.",
+    "task_type": "REST_API_CRUD",
+    "architecture_pattern": "FastAPI_Pydantic_SQLite",
+    "domain": "Commerce & Gestion de Stocks",
+    "capabilities": ["has_sqlite_persistence"],
+    "security_tier": "standard_owasp",
+    "timestamp": "12:30:51"
+  },
+  {
+    "prompt": "Peux-tu créer une API REST avec FastAPI et SQLite pour gérer un inventaire e-commerce ? Il nous faut des modèles Pydantic pour la validation des données, ainsi que les opérations CRUD de base pour les produits (nom, description, prix, stock) et les catégories.",
+    "task_type": "REST_API_CRUD",
+    "architecture_pattern": "FastAPI_Pydantic_SQLite",
+    "domain": "Commerce & Gestion de Stocks",
+    "capabilities": ["has_sqlite_persistence"],
+    "security_tier": "standard_owasp",
+    "timestamp": "12:31:08"
+  },
+  {
+    "prompt": "Pouvez-vous créer une application Web interactive de calcul de prêt immobilier ? L'utilisateur doit pouvoir saisir le montant du capital emprunté, le taux d'intérêt annuel et la durée en années. L'interface doit afficher dynamiquement la mensualité, le coût total du crédit et inclure un tableau d'amortissement détaillé pour chaque mois. Le design doit être propre et responsive avec Tailwind CSS.",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "capabilities": ["has_loan_amortization"],
+    "security_tier": "standard_owasp",
+    "timestamp": "12:31:44"
+  },
+  {
+    "prompt": "Hey, I need a modern web-based Kanban sprint board built with React and Tailwind CSS. It should allow teams to create tasks, assign priorities (Low, Medium, High, Urgent), move them across columns (Backlog, In Progress, Review, Done), and store everything in the browser's local storage so data isn't lost on refresh. Add simple drag-and-drop or quick move buttons and a filter by priority feature.",
+    "task_type": "INTERACTIVE_TODO",
+    "architecture_pattern": "FastAPI_Pydantic_VanillaUI",
+    "domain": "Productivité & Gestion de Tâches",
+    "capabilities": ["has_kanban_board", "has_search_filter"],
+    "security_tier": "standard_owasp",
+    "timestamp": "12:32:00"
+  }
+]

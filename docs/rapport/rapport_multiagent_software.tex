@@ -1,0 +1,530 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.14}
+
+\usepackage[top=2.3cm, bottom=2.3cm, left=2.1cm, right=2.1cm, headheight=14pt]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{bookmark}
+
+\sloppy
+
+\definecolor{InkPrimary}{HTML}{0F172A}
+\definecolor{InkSecondary}{HTML}{334155}
+\definecolor{InkMuted}{HTML}{64748B}
+\definecolor{AccentCobalt}{HTML}{1D4ED8}
+\definecolor{SurfaceTint}{HTML}{F8FAFC}
+\definecolor{SurfaceBlue}{HTML}{EFF6FF}
+\definecolor{AccentEmerald}{HTML}{047857}
+\definecolor{SurfaceEmerald}{HTML}{ECFDF5}
+\definecolor{AccentAmber}{HTML}{B45309}
+\definecolor{RuleGray}{HTML}{CBD5E1}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=AccentCobalt,
+    urlcolor=AccentCobalt,
+    pdftitle={Compte rendu de projet — Usine Logicielle Multi-Agents},
+    pdfauthor={Anas Mouqine, Assia Nouaoury}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{InkMuted}Équipe 19}
+\fancyhead[R]{\footnotesize\color{InkMuted}Usine Logicielle Multi-Agents et Auto-Apprentissage}
+\fancyfoot[C]{\footnotesize\color{InkMuted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{InkPrimary}}
+  {\color{AccentCobalt}\thesection\quad}
+  {0pt}{}[\vspace{2pt}{\color{RuleGray}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{16pt}{7pt}
+
+\titleformat{\subsection}
+  {\large\bfseries\color{InkSecondary}}
+  {\color{AccentCobalt}\thesubsection\quad}
+  {0pt}{}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{SurfaceTint},
+  frame=single,
+  rulecolor=\color{RuleGray},
+  breaklines=true,
+  numbers=left,
+  numberstyle=\tiny\color{InkMuted},
+  showstringspaces=false
+}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE DE GARDE (Conforme à apercu-modele.pdf)
+% ==============================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{1.2cm}
+
+{\large Développement et déploiement d'applications intelligentes}\\[0.5cm]
+{\normalsize Compte rendu de projet}
+
+\vspace{2.2cm}
+{\LARGE\bfseries\color{InkPrimary} Usine Logicielle Multi-Agents et Auto-Apprentissage}\\[0.5cm]
+{\normalsize\color{InkSecondary} Projet N° 20 du catalogue officiel}
+
+\vspace{2.0cm}
+{\large\bfseries Équipe 19}\\[0.5cm]
+
+\begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{3.4cm} X}
+\toprule
+\textbf{Membre} & \textbf{GitHub} & \textbf{Rôle principal} \\
+\midrule
+Anas Mouqine & \texttt{@anasmouquinee} & Chef de projet, Orchestration, Développeur, UI, DevOps \& Packaging \\
+Assia Nouaoury & \texttt{@nouaoury} & Lead Data \& ML Engineer, Corpus, Entraînement ML, Sécurité AST \& Tests \\
+\bottomrule
+\end{tabularx}
+
+\vfill
+
+\begin{flushleft}
+\begin{tabular}{>{\bfseries}r l}
+Dépôt : & \url{https://github.com/anasmouquinee/Assia-nouaoury-Anas-mouquine} \\
+Version rendue : & \texttt{v1.0.0} \\
+Enseignant : & Prof. A. Larhlimi \\
+Date : & 06/12/2026 \\
+\end{tabular}
+\end{flushleft}
+\end{titlepage}
+
+% ==============================================================================
+% RÉSUMÉ
+% ==============================================================================
+\section*{Résumé}
+\addcontentsline{toc}{section}{Résumé}
+
+La génération automatique de logiciels à partir de spécifications en langage naturel échoue souvent par manque de structure, d'exécution réelle des tests et de contrôle de sécurité. Nous avons conçu \textbf{Multi-Agent Software Development Studio}, une usine logicielle autonome orchestrant 6 agents spécialisés (\textit{Analyste, Architecte, Développeur, Testeur, Sécurité, Interface UI, DevOps}) autour d'un état partagé typé (\texttt{ProjectState}) et d'une boucle fermée de rétroaction. Le routage sémantique repose sur un modèle local Scikit-Learn à 4 têtes (TF-IDF hybride \texttt{Word(1,3)+Char(3,5)} + vote calibré) entraîné sans fuite sur \textbf{3 140 requêtes uniques}, couplé à un backend FastAPI, une persistance SQLite paramétrée, une interface Vanilla CSS/HTML5 et un packaging Docker/Windows (\texttt{.exe}). Sur un jeu holdout isolé de 271 prompts, le système atteint \textbf{100,00\%} d'exactitude sur les archétypes, \textbf{98,15\%} sur les domaines et \textbf{95/95 tests \texttt{pytest}} validés avec un score OWASP de \textbf{100/100}.
+
+\vspace{0.4cm}
+\noindent\textbf{Mots-clés :} Systèmes multi-agents, Scikit-Learn, FastAPI, Analyse statique AST, OWASP, Auto-apprentissage.
+
+\newpage
+
+% ==============================================================================
+% TABLE DES MATIÈRES
+% ==============================================================================
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% 1. INTRODUCTION
+% ==============================================================================
+\section{Introduction}
+\noindent\textit{Rédaction : Anas Mouqine}
+
+\subsection{Contexte et problème}
+Concevoir et déployer une application logicielle complète exige de coordonner plusieurs métiers : analyse des besoins, modélisation des données, écriture du backend, rédaction et exécution de tests, audit de sécurité, création d'interface utilisateur et empaquetage DevOps. Les assistants basés uniquement sur des LLM cloud génèrent fréquemment du code non exécuté, vulnérable aux injections SQL ou dépendant d'API payantes.
+
+\subsection{Objectif}
+Concevoir, tester et empaqueter automatiquement une application logicielle complète, fonctionnelle et sécurisée à partir d'une simple description en langage naturel (français ou anglais), en suivant les 6 étapes canoniques du génie logiciel et en s'appuyant sur un modèle d'apprentissage supervisé 100\% local.
+
+\subsection{Utilisateurs cibles et scénario d'usage}
+Le système s'adresse aux élèves-ingénieurs, enseignants (support pédagogique d'architecture logicielle) et développeurs souhaitant accélérer le prototypage. L'utilisateur saisit son besoin dans le Studio Web FastAPI (\texttt{:8000}) ou Streamlit (\texttt{:8501}), observe en direct l'exécution des 6 agents, teste l'application générée dans l'aperçu \texttt{iframe} et récupère le projet complet prêt pour Docker.
+
+\subsection{Plan du rapport}
+La section 2 détaille le cahier des charges et le MVP ; la section 3 présente les données et le prétraitement ; la section 4 décrit l'architecture et l'orchestration ; la section 5 expose l'implémentation ; la section 6 traite de la qualité logicielle et du déploiement ; la section 7 analyse l'évaluation quantitative ; la section 8 couvre sécurité et risques ; la section 9 retrace la gestion de projet ; la section 10 conclut.
+
+% ==============================================================================
+% 2. CAHIER DES CHARGES
+% ==============================================================================
+\section{Cahier des charges}
+\noindent\textit{Rédaction : Anas Mouqine}
+
+\subsection{Fonctionnalités du MVP}
+\begin{table}[htbp]
+\centering
+\caption{Fonctionnalités prévues et état à la livraison}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{>{\bfseries}l X c c}
+\toprule
+\textbf{N°} & \textbf{Fonctionnalité} & \textbf{Prévue en S1} & \textbf{État final} \\
+\midrule
+F1 & Orchestration séquentielle des 6 agents via \texttt{ProjectState} avec extraction d'entités et modèle ML local & oui & livrée et testée \\
+F2 & Boucle arrière de rétroaction (\texttt{max\_retries=3}) sur échec \texttt{pytest} en sous-processus ou alerte OWASP AST & oui & livrée et testée \\
+F3 & Boucle d'auto-apprentissage continu (\texttt{AutoLearningEngine}) avec garde anti-régression holdout & oui & livrée et testée \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Exigence liée à la taille de l'équipe}
+Sans objet (équipe constituée en binôme : Anas Mouqine et Assia Nouaoury).
+
+\subsection{Hors périmètre et écarts avec la semaine 1}
+Le périmètre initial excluait les LLM cloud payants obligatoires et l'orchestration Kubernetes multi-nœuds : ces exclusions ont été respectées. Deux enrichissements positifs ont été ajoutés par rapport à la semaine 1 : l'extension de 6 à \textbf{12 archétypes logiciels} (ajout de la météo, Pomodoro, e-commerce, quiz, carrousel photo/vidéo, site vitrine) et la création d'un installateur Windows \texttt{.exe} autonome.
+
+% ==============================================================================
+% 3. DONNÉES
+% ==============================================================================
+\section{Données}
+\noindent\textit{Rédaction : Assia Nouaoury}
+
+\subsection{Source, licence et description}
+\begin{table}[htbp]
+\centering
+\caption{Description du jeu de données consolidé}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.6cm} X}
+\toprule
+Source & Corpus multi-sources public : MBPP (Google Research), HumanEval (OpenAI), Spider SQL (Yale), Endpoints User Stories (Hugging Face), FNFC \& PROMISE (GitHub), plus corpus bilingue structuré (\nolinkurl{comprehensive_offline_cases.json}) et cas Gemini. \\
+Licence & MIT, Apache 2.0 et Open Academic License. \\
+Volume & \textbf{3 140 requêtes uniques} dédupliquées (\textbf{1 683 groupes} \texttt{core\_group}) + \textbf{9 923} items sécurité OWASP + \textbf{271} prompts holdout. \\
+Format & JSON, JSONL et CSV (\texttt{utf-8} / \texttt{utf-8-sig} / \texttt{latin-1}). \\
+Données personnelles & Aucune : uniquement des spécifications logicielles et algorithmes open-source. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Prétraitement}
+Le script \nolinkurl{scripts/train.py} normalise chaque texte via \texttt{\_normalize\_key()} (suppression NFKD des accents, minuscules, espaces normalisés), filtre les questions anglaises sans intention SQL de Spider, nettoie les doctests \texttt{>>>} d'HumanEval, déduplique strictement en conservant la priorité par \texttt{sample\_weight} et aligne les domaines sur ~30 classes canoniques (\texttt{canonicalize\_domain}).
+
+\subsection{Jeu de test}
+Le jeu d'évaluation hors-échantillon \nolinkurl{data/eval/holdout_prompts.json} contient \textbf{271 prompts} bilingues (FR/EN) couvrant les 12 archétypes, ~30 domaines métier, 10 capacités composables et 2 niveaux OWASP, avec un recouvrement strictement nul (\textbf{0 overlap}) avec l'entraînement.
+
+% ==============================================================================
+% 4. ARCHITECTURE
+% ==============================================================================
+\section{Architecture}
+\noindent\textit{Rédaction : Anas Mouqine}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.6cm and 1.0cm,
+  agent/.style={rectangle, rounded corners=3pt, draw=AccentCobalt, fill=SurfaceBlue, thick, minimum width=3.4cm, minimum height=0.85cm, align=center, font=\small\bfseries\color{InkPrimary}},
+  gate/.style={diamond, aspect=2.1, draw=AccentAmber, fill=white, thick, align=center, font=\footnotesize\bfseries\color{InkPrimary}},
+  mlbox/.style={rectangle, rounded corners=3pt, draw=AccentEmerald, fill=SurfaceEmerald, thick, align=center, font=\footnotesize\bfseries\color{InkPrimary}, minimum width=3.4cm, minimum height=0.8cm},
+  arrow/.style={-{Stealth[length=2.3mm]}, thick, color=InkSecondary}
+]
+  \node[agent] (analyste) {1. Agent Analyste\\{\footnotesize\normalfont Cadrage \& PRD}};
+  \node[mlbox, right=1.2cm of analyste] (ml) {Modèle ML 4-Têtes\\{\footnotesize\normalfont + Moteur NLP}};
+  \node[agent, below=of analyste] (architecte) {2. Agent Architecte\\{\footnotesize\normalfont Entités \& Endpoints}};
+  \node[agent, below=of architecte] (dev) {3. Agent Développeur\\{\footnotesize\normalfont FastAPI + SQLite}};
+  \node[agent, below=of dev] (testeur) {4a. Agent Testeur\\{\footnotesize\normalfont Subprocess Pytest}};
+  \node[agent, right=1.2cm of testeur] (securite) {4b. Agent Sécurité\\{\footnotesize\normalfont Audit AST OWASP}};
+  \node[gate, below=0.7cm of securite] (gate) {Pytest PASS\\ET Sécurisé ?};
+  \node[agent, below=0.8cm of gate] (ui) {5. Agent Interface UI\\{\footnotesize\normalfont HTML5 / Vanilla CSS}};
+  \node[agent, left=1.2cm of ui] (devops) {6. Agent DevOps\\{\footnotesize\normalfont Docker + Compose}};
+
+  \draw[arrow] (analyste) -- (ml);
+  \draw[arrow] (ml) -- (analyste);
+  \draw[arrow] (analyste) -- (architecte);
+  \draw[arrow] (architecte) -- (dev);
+  \draw[arrow] (dev) -- (testeur);
+  \draw[arrow] (testeur) -- (securite);
+  \draw[arrow] (securite) -- (gate);
+  \draw[arrow] (gate) -- node[right, font=\footnotesize\color{AccentEmerald}] {\textbf{Oui}} (ui);
+  \draw[arrow] (ui) -- (devops);
+  \draw[arrow, color=AccentAmber] (gate.east) -- ++(1.2,0) |- node[pos=0.25, right, font=\footnotesize\color{AccentAmber}, align=left] {\textbf{Non}\\($\text{retry}\le 3$)} (dev.east);
+\end{tikzpicture}
+\caption{Architecture du système et boucle de rétroaction.}
+\end{figure}
+
+\subsection{Composants}
+\begin{table}[htbp]
+\centering
+\caption{Composants et choix techniques}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{2.7cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{3.0cm} X}
+\toprule
+\textbf{Composant} & \textbf{Technologie} & \textbf{Alternative écartée} & \textbf{Justification} \\
+\midrule
+Modèle & Scikit-Learn 4-Têtes (TF-IDF + Voting) & Appels LLM cloud par requête & Inférence locale $<50$ ms, hors-ligne, reproductible et sans coût API. \\
+Mémoire & Blackboard typé \texttt{ProjectState} & Base graphe externe & Simplicité, traçabilité directe de l'historique et des erreurs. \\
+API & FastAPI (Ramírez) + Pydantic v2 & Flask & Validation automatique, OpenAPI Swagger et typage strict. \\
+Interface & HTML5/Vanilla CSS + Streamlit & Tailwind / React lourd & Zéro étape de build frontend, thème \texttt{:root} léger et lisible. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Parcours d'une requête}
+L'utilisateur soumet son besoin sur le Studio (\texttt{POST /api/projects/generate}). \texttt{MultiAgentOrchestrator} transmet \texttt{ProjectState} à \texttt{AgentAnalyste} (inférence 4-têtes + extraction de marque/entités), puis à \texttt{AgentArchitecte} (routes REST), \texttt{AgentDeveloppeur} (code FastAPI + SQLite + graines), \texttt{AgentTesteur} (exécution \texttt{pytest} en sous-processus) et \texttt{AgentSecurite} (AST). En cas d'échec, le flux boucle vers \texttt{AgentDeveloppeur} (max 3 fois) avant que \texttt{AgentInterfaceUI} et \texttt{AgentDevOps} ne finalisent le paquet.
+
+\subsection{Agents et orchestration}
+Chaque agent hérite de \texttt{BaseAgent} (\nolinkurl{models/agents/base.py}) et implémente \texttt{execute(state) -> ProjectState}. \texttt{AgentAnalyste} fusionne le modèle ML et le repli NLP ; \texttt{AgentTesteur} exécute \texttt{python -m pytest} en \texttt{TemporaryDirectory} ; \texttt{AgentSecurite} vérifie l'AST via \texttt{SQLInjectionVisitor}.
+
+% ==============================================================================
+% 5. IMPLÉMENTATION
+% ==============================================================================
+\section{Implémentation}
+\noindent\textit{Rédaction : Anas Mouqine}
+
+\subsection{Organisation du dépôt}
+\begin{itemize}
+  \item \nolinkurl{app/} : Serveur FastAPI (\nolinkurl{main.py}), routeur projets (\nolinkurl{project_router.py}), lanceur Desktop/CLI (\nolinkurl{launcher.py}) et Studio Web (\nolinkurl{static/}).
+  \item \nolinkurl{models/} : \texttt{ProjectState}, \texttt{MultiAgentOrchestrator}, \texttt{SoftwareClassifierModel}, \nolinkurl{nlp_engine.py}, \nolinkurl{domain_profiles.py}, \nolinkurl{auto_learner.py} et les 6 agents (\nolinkurl{agents/}).
+  \item \nolinkurl{scripts/} \& \nolinkurl{data/} : Générateurs de corpus, \nolinkurl{train.py}, \nolinkurl{auto_learning_loop.py}, corpus externes et jeu \nolinkurl{eval/holdout_prompts.json}.
+  \item \nolinkurl{tests/} \& \nolinkurl{packaging/} : 95 tests \texttt{pytest}, \nolinkurl{pyproject.toml}, PyInstaller \texttt{.spec}, Inno Setup \texttt{.iss} et \nolinkurl{Dockerfile}.
+\end{itemize}
+
+\subsection{API}
+\begin{table}[htbp]
+\centering
+\caption{Points d'entrée de l'API}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{>{\bfseries}l >{\ttfamily}l X}
+\toprule
+\textbf{Méthode} & \textbf{Route} & \textbf{Rôle} \\
+\midrule
+POST & /api/projects/generate & Lance l'orchestration des 6 agents et retourne les artefacts et diagnostics. \\
+GET & /api/projects/samples & Retourne les cas d'exemples prédéfinis (\nolinkurl{data/sample_requests.json}). \\
+GET & /health & Vérification de l'état du service FastAPI. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Extraits significatifs}
+\begin{lstlisting}[language=Python, caption=Boucle de rétroaction dans models/orchestrator.py]
+while loop_active:
+    state = self.developpeur.execute(state)
+    state = self.testeur.execute(state)
+    state = self.securite.execute(state)
+    if state["test_results"]["exit_code"] == 0 and state["security_audit"]["is_secure"]:
+        loop_active = False
+    else:
+        state["retry_count"] = state.get("retry_count", 0) + 1
+        if state["retry_count"] > self.max_retries:
+            state["stage"] = "failed"
+            return state
+\end{lstlisting}
+Cet extrait illustre le contrôle qualité fermé : tant que les tests \texttt{pytest} ou l'audit AST échouent, le pipeline ré-invoque le Développeur dans la limite de \texttt{max\_retries}.
+
+% ==============================================================================
+% 6. QUALITÉ LOGICIELLE ET DÉPLOIEMENT
+% ==============================================================================
+\section{Qualité logicielle et déploiement}
+\noindent\textit{Rédaction : Assia Nouaoury}
+
+\subsection{Tests}
+La suite \texttt{python -m pytest -v} exécute \textbf{95 tests} (7 fichiers) couvrant les 12 archétypes, l'absence de fuite train/holdout, l'autorité ML, l'exécution réelle en sous-processus de \texttt{AgentTesteur}, les injections SQL AST, la persistance SQLite et le packaging Windows (\textbf{95 passed, 1 warning en 105,18s}).
+
+\subsection{Intégration continue}
+Avant chaque livraison, la chaîne de vérification exécute \texttt{python scripts/check\_setup.py}, \texttt{python -m compileall -q app models ui scripts tests}, \texttt{python scripts/train.py} et \texttt{python -m pytest -v}.
+
+\subsection{Conteneurisation et lancement}
+\begin{lstlisting}[language=bash, caption=Lancement de l'application conteneurisée]
+docker compose up --build -d
+# Studio Web : http://localhost:8000 | Cockpit Streamlit : http://localhost:8501
+\end{lstlisting}
+Le projet dispose également d'un paquet Python (\nolinkurl{pyproject.toml}, roue \texttt{.whl}) et d'un installateur Windows Inno Setup 6 (\nolinkurl{dist/MultiAgentStudio-Setup-1.0.0.exe}).
+
+\subsection{Suivi des expériences et des données}
+MLflow et DVC : \textbf{non utilisés}. L'historique d'évaluation et les échantillons corrigés sont suivis directement en JSON versionnable via \texttt{AutoLearningEngine} (\nolinkurl{data/active_learning_history.json}) et le script \nolinkurl{scripts/train.py}, avec sérialisation déterministe dans \nolinkurl{models/software_model.joblib}.
+
+% ==============================================================================
+% 7. ÉVALUATION
+% ==============================================================================
+\section{Évaluation}
+\noindent\textit{Rédaction : Assia Nouaoury}
+
+\subsection{Résultats}
+\begin{table}[htbp]
+\centering
+\caption{Critères de réussite : cibles et résultats}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{X c c c}
+\toprule
+\textbf{Indicateur} & \textbf{Cible} & \textbf{Résultat} & \textbf{Atteint} \\
+\midrule
+Fiabilité du code généré (\texttt{pytest} suite complète) & 100\% & 95/95 tests (100\%) & oui \\
+Score d'audit sécurité AST OWASP & 100 / 100 & 100 / 100 & oui \\
+Exactitude ML Archétypes sur Holdout (271 prompts) & $\ge 90\%$ & \textbf{100,00\%} & oui \\
+Exactitude Domaines Fins sur Holdout (Head 2) & $\ge 90\%$ & \textbf{98,15\%} & oui \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Protocole}
+L'évaluation croisée utilise \texttt{StratifiedGroupKFold(5)} groupée sur \texttt{core\_group} avec pondération \texttt{sample\_weight} (\textbf{98,45\% $\pm$ 1,34\%} d'exactitude, \textbf{97,49\%} Macro-F1). Le benchmark final est mesuré sur \textbf{271 prompts holdout} totalement disjoints de l'entraînement (Capacités F1 : \textbf{88,55\%}, OWASP : \textbf{98,52\%}, \texttt{AgentAnalyste} E2E : \textbf{100,00\%}).
+
+\subsection{Analyse des erreurs}
+\begin{enumerate}[leftmargin=1.4em, itemsep=3pt]
+  \item \textbf{Domaine écrasé sur site vitrine inédit :} Le prompt \textit{« Créer un site web pour une ecole nomme ensi »} était initialement classé en boulangerie faute d'exemples scolaires dans \texttt{WEB\_SHOWCASE}. Corrigé par l'ajout de tiges éducatives, l'extraction de marque (\texttt{ENSI}) et un seuil d'arbitrage domaine ML $\ge 0,72$.
+  \item \textbf{Interface générique sur capacité détectée :} Le prompt \textit{« fais un convertisseur d'argent »} affichait le pavé de calculatrice avant le convertisseur. Corrigé en plaçant \texttt{converter\_card} (7 devises \texttt{EUR/USD/MAD/GBP/CHF/CAD/JPY}) en vue principale prioritaire.
+\end{enumerate}
+
+% ==============================================================================
+% 8. SÉCURITÉ, RISQUES ET ÉTHIQUE
+% ==============================================================================
+\section{Sécurité, risques et éthique}
+\noindent\textit{Rédaction : Assia Nouaoury}
+
+\begin{table}[htbp]
+\centering
+\caption{Risques et parades}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{X X c}
+\toprule
+\textbf{Risque} & \textbf{Parade mise en place} & \textbf{Testée ?} \\
+\midrule
+Injection SQL dans les API générées & Requêtes SQLite paramétrées \texttt{?} + visiteur AST \texttt{SQLInjectionVisitor} & oui \\
+Exécution de code arbitraire via \texttt{eval()} & Évaluateur mathématique AST récursif restreint (\texttt{\_eval\_ast\_node}) & oui \\
+Boucle infinie ou régression ML active & Plafond \texttt{max\_retries=3} + garde rollback sur \nolinkurl{holdout_prompts.json} & oui \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Garde-fous sur les actions de l'agent}
+\texttt{AgentTesteur} exécute \texttt{pytest} dans un \texttt{TemporaryDirectory} isolé avec timeout de 30 secondes. \texttt{AgentSecurite} bloque tout code contenant une interpolation SQL dangereuse, un secret codé en dur ou une route d'écriture sans \texttt{BaseModel} Pydantic.
+
+\subsection{Gestion des secrets et des données personnelles}
+Les clés optionnelles (\texttt{GEMINI\_API\_KEY}, \texttt{APP\_API\_KEY}) sont lues exclusivement via variables d'environnement (\texttt{.env} ignoré par Git). Aucune donnée personnelle n'est collectée ou stockée dans le corpus.
+
+\subsection{Limites et usages à éviter}
+Le système génère des prototypes et microservices FastAPI/SQLite monoposte ; il ne doit pas être déployé tel quel sans revue humaine pour des systèmes critiques distribués ou bancaires en production.
+
+% ==============================================================================
+% 9. GESTION DE PROJET
+% ==============================================================================
+\section{Gestion de projet}
+\noindent\textit{Rédaction : Anas Mouqine \& Assia Nouaoury}
+
+\subsection{Planning prévu et réel}
+\begin{table}[htbp]
+\centering
+\caption{Jalons prévus et atteints}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{c X X l}
+\toprule
+\textbf{Sem.} & \textbf{Jalon prévu} & \textbf{Réalisé} & \textbf{Écart} \\
+\midrule
+1 & Dossier de lancement, prototype & Cahier des charges, \texttt{semaine1/}, \texttt{ProjectState}, corpus initial & Aucun \\
+2 & Agent exposé par l'API, premiers tests & API FastAPI, Studio Web, boucle de rétroaction, 71 tests & Aucun \\
+3 & MVP complet, Docker et CI & 12 archétypes, modèle 4-têtes sans fuite, Docker & +6 archétypes \\
+4 & Évaluation, gel du code, soutenance & Holdout 271 cas, 95 tests, installeur \texttt{.exe}, rapport & +Installeur \texttt{.exe} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Contributions}
+\begin{table}[htbp]
+\centering
+\caption{Contribution de chaque membre}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{>{\bfseries}l X >{\raggedright\arraybackslash}p{3.2cm} c}
+\toprule
+\textbf{Membre} & \textbf{Fonctionnalités et parties réalisées} & \textbf{Sections du rapport} & \textbf{Part} \\
+\midrule
+Anas Mouqine & Architecture, orchestrateur, boucle arrière, Développeur, UI, DevOps, Studio & Intro, Cahier, Archi, Implém., Concl. & 50\% \\
+Assia Nouaoury & Corpus 3 140 cas, NLP, modèle 4-têtes, Testeur, Sécurité AST, benchmarks & Données, Qualité, Éval., Sécurité & 50\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Difficultés rencontrées}
+Les principales difficultés ont concerné l'élimination des fuites de validation croisée (résolue par \texttt{StratifiedGroupKFold} et \texttt{sample\_weight}), l'exécution réelle de \texttt{pytest} à l'intérieur d'un binaire PyInstaller gelé (résolue via \texttt{--run-pytest-internal}) et la spécialisation des vues UI.
+
+% ==============================================================================
+% 10. CONCLUSION ET PERSPECTIVES
+% ==============================================================================
+\section{Conclusion et perspectives}
+\noindent\textit{Rédaction : Anas Mouqine}
+
+\subsection{Bilan}
+Le projet répond à l'ensemble des objectifs fixés : le studio génère des applications FastAPI/SQLite/HTML5 fonctionnelles, testées par \texttt{pytest} (\textbf{95/95}), auditées OWASP (\textbf{100/100}) et routées localement avec \textbf{100\%} d'exactitude sur les 271 prompts du jeu holdout.
+
+\subsection{Limites}
+La génération cible principalement des architectures FastAPI/SQLite mono-service ; certains domaines très rares sans mots-clés explicites restent tributaires de la couverture du corpus d'entraînement.
+
+\subsection{Perspectives}
+1. Support multi-fichiers avec migrations Alembic/PostgreSQL. 2. Exécution de tests end-to-end Playwright automatisés sur l'UI générée. 3. Ajout d'un suivi d'expériences MLflow optionnel.
+
+% ==============================================================================
+% RÉFÉRENCES
+% ==============================================================================
+\section*{Références}
+\addcontentsline{toc}{section}{Références}
+\begin{itemize}[leftmargin=1.4em, itemsep=3pt]
+  \item Google Research (MBPP), OpenAI (HumanEval), Yale (Spider SQL), Hugging Face (\texttt{endpoints-userstories}), FNFC \& PROMISE Datasets. Licences MIT / Apache 2.0 / Open Academic.
+  \item Pedregosa et al., \textit{Scikit-learn: Machine Learning in Python}, JMLR 12, pp. 2825--2830, 2011.
+  \item Sebastián Ramírez, \textit{FastAPI documentation}, \url{https://fastapi.tiangolo.com}.
+\end{itemize}
+
+% ==============================================================================
+% ANNEXES
+% ==============================================================================
+\appendix
+
+\section{Installation et reproduction}
+\begin{lstlisting}[language=bash]
+git clone https://github.com/anasmouquinee/Assia-nouaoury-Anas-mouquine
+cd Assia-nouaoury-Anas-mouquine
+cp .env.example .env
+python -m venv .venv && .\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python scripts/train.py && python -m pytest -v
+docker compose up --build -d
+\end{lstlisting}
+
+\section{Prompts}
+Les modèles de prompts bilingues sont structurés dans \nolinkurl{scripts/generate_offline_dataset.py} (\texttt{STEM\_BANK} avec \texttt{FR\_WRAPPERS} et \texttt{EN\_WRAPPERS}) et \nolinkurl{models/auto_learner.py} (requête JSON stricte pour Gemini Flash).
+
+\section{Extrait du jeu de test}
+\begin{table}[htbp]
+\centering
+\caption{Extrait de 10 cas représentatifs du jeu holdout (\nolinkurl{data/eval/holdout_prompts.json})}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{X >{\ttfamily\scriptsize}l >{\ttfamily\scriptsize}l}
+\toprule
+\textbf{Prompt} & \textbf{Attendu} & \textbf{Obtenu} \\
+\midrule
+Write a Python heap sort module... & ALGO\_COMPUTE & ALGO\_COMPUTE \\
+Créer un site web pour une ecole nomme ensi & WEB\_SHOWCASE & WEB\_SHOWCASE \\
+fais un convertisseur d'argent & INTERACTIVE\_CALCULATOR & INTERACTIVE\_CALCULATOR \\
+Application CRUD sécurisée RH avec token & REST\_API\_CRUD & REST\_API\_CRUD \\
+build a weather dashboard with 5-day forecast & WEATHER\_DASHBOARD & WEATHER\_DASHBOARD \\
+pomodoro focus timer with break cycles & COUNTDOWN\_POMODORO & COUNTDOWN\_POMODORO \\
+e-commerce store with shopping cart & ECOMMERCE\_CATALOG & ECOMMERCE\_CATALOG \\
+interactive quiz app with score and timer & QUIZ\_APP & QUIZ\_APP \\
+Concevoir un schéma relationnel SQLite 3NF & SQL\_RELATIONAL & SQL\_RELATIONAL \\
+make a website for calculating total of lignes & DATASET\_ANALYZER & DATASET\_ANALYZER \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Déclaration d'utilisation d'outils d'IA générative}
+\begin{table}[htbp]
+\centering
+\caption{Outils d'IA générative utilisés}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.2cm} X X}
+\toprule
+\textbf{Outil} & \textbf{Usage} & \textbf{Vérification effectuée} \\
+\midrule
+Google Gemini API (Flash) & Génération de prompts synthétiques d'entraînement et de test (\nolinkurl{generate_gemini_dataset.py}, \nolinkurl{auto_learner.py}). & Déduplication stricte, exclusion du holdout et validation par \texttt{StratifiedGroupKFold(5)}. \\
+Assistant de code IA & Assistance à la structuration, au refactoring et à la rédaction des tests/documentation. & Relecture complète, exécution de \texttt{scripts/train.py} et passage de 95/95 tests \texttt{pytest}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}

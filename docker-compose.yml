@@ -1,0 +1,33 @@
+services:
+  studio-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: multiagent-software:1.0.0
+    container_name: multiagent-studio-api
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./output:/app/output
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  studio-ui:
+    image: multiagent-software:1.0.0
+    container_name: multiagent-studio-ui
+    depends_on:
+      - studio-api
+    command: ["python", "-m", "streamlit", "run", "ui/app.py", "--server.port", "8501", "--server.address", "0.0.0.0", "--server.headless", "true"]
+    ports:
+      - "8501:8501"
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./output:/app/output
+    restart: unless-stopped

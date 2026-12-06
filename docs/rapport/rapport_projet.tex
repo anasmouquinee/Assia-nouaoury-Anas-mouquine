@@ -1,0 +1,302 @@
+\documentclass[11pt,a4paper]{report}
+
+% --- Encodage et Langue ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% --- Mise en page et Couleurs Modernes ---
+\usepackage[top=2.2cm, bottom=2.2cm, left=2.2cm, right=2.2cm]{geometry}
+\usepackage{xcolor}
+\definecolor{PrimaryNavy}{HTML}{0F172A}
+\definecolor{AccentBlue}{HTML}{2563EB}
+\definecolor{AccentIndigo}{HTML}{4F46E5}
+\definecolor{SoftBg}{HTML}{F8FAFC}
+\definecolor{BorderSlate}{HTML}{CBD5E1}
+\definecolor{MutedText}{HTML}{475569}
+\definecolor{SuccessGreen}{HTML}{16A34A}
+
+% --- Graphiques, Tableaux, Boîtes et Code ---
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[most]{tcolorbox}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=AccentBlue,
+    urlcolor=AccentIndigo,
+    pdftitle={Rapport de Projet - Usine Logicielle Multi-Agents},
+    pdfauthor={Anas Mouqine, Assia Nouaoury}
+}
+
+% --- Style des En-têtes et Pieds de Page ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedText}Usine Logicielle Multi-Agents (\texttt{multiagent-software})}
+\fancyhead[R]{\small\color{MutedText}Projet n\textdegree{} 20 --- Groupe 19}
+\fancyfoot[L]{\small\color{MutedText}Anas Mouqine \& Assia Nouaoury}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% --- Style des Chapitres et Sections ---
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{PrimaryNavy}}
+  {\chaptertitlename\ \thechapter}{12pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-10pt}{20pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{AccentBlue}}
+  {\thesection}{10pt}{}
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{PrimaryNavy}}
+  {\thesubsection}{8pt}{}
+
+% --- Boîtes Callout ---
+\newtcolorbox{keybox}[1]{
+  colback=SoftBg,
+  colframe=AccentBlue,
+  fonttitle=\bfseries\color{white},
+  coltitle=white,
+  colbacktitle=AccentBlue,
+  title=#1,
+  boxrule=0.8pt,
+  arc=4pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt
+}
+
+% --- Style Listings ---
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{SoftBg},
+  frame=single,
+  rulecolor=\color{BorderSlate},
+  breaklines=true,
+  keywordstyle=\color{AccentBlue}\bfseries,
+  commentstyle=\color{MutedText}\itshape,
+  stringstyle=\color{SuccessGreen}
+}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE DE GARDE MODERNE
+% ==============================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[PrimaryNavy] (current page.north west) rectangle ([yshift=-5.5cm]current page.north east);
+  \fill[AccentBlue] ([yshift=-5.5cm]current page.north west) rectangle ([yshift=-5.75cm]current page.north east);
+\end{tikzpicture}
+
+\vspace*{0.6cm}
+{\color{white}\large\textsc{Développement et Déploiement d'Applications Intelligentes}}\\[0.4cm]
+{\color{white}\Huge\bfseries Usine Logicielle Multi-Agents \& Auto-Apprentissage}\\[0.3cm]
+{\color{BorderSlate}\Large Architecture autonome à 6 agents, routage ML local 4-têtes, audit AST OWASP et packaging Windows}
+
+\vspace{3.8cm}
+
+\begin{keybox}{Fiche d'Identification du Projet}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\textbf{Projet :} & Projet n\textdegree{} 20 — Agent multi-agents de développement logiciel (\texttt{multiagent-software}) \\
+\textbf{Groupe :} & Groupe 19 \\
+\textbf{Réalisé par :} & \textbf{Anas Mouqine} (Chef de projet \& Lead Développeur) \\
+                       & \textbf{Assia Nouaoury} (Lead Data \& ML Engineer) \\
+\textbf{Encadrant :} & \textbf{Prof. A. Larhlimi} \\
+\textbf{Dépôt GitHub :} & \url{https://github.com/anasmouquinee/Assia-nouaoury-Anas-mouquine} \\
+\end{tabularx}
+\end{keybox}
+
+\vfill
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{12 Archétypes Logiciels} & \textbf{6 Agents Spécialisés} & \textbf{95 Tests Pytest Validés} \\
+\small Routage ML 4-Têtes (Scikit-Learn) & \small Boucle Arrière Auto-Corrective & \small Audit OWASP 100/100 \& Docker / EXE \\
+\end{tabular}
+\end{center}
+
+\vspace{0.8cm}
+\begin{center}
+{\color{MutedText}\large Année Universitaire 2026}
+\end{center}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% CHAPITRE 1 : INTRODUCTION ET CONTEXTE
+% ==============================================================================
+\chapter{Introduction et Contexte du Projet}
+
+\section{Problématique}
+La conception d'une application logicielle complète exige de coordonner plusieurs phases distinctes : l'analyse des besoins, la modélisation des données, l'implémentation du backend, l'écriture de tests automatisés, l'audit de sécurité, la création de l'interface utilisateur et le déploiement. Dans les approches purement basées sur des LLM cloud, chaque requête dépend d'appels externes coûteux, non déterministes et parfois sujets aux hallucinations de code ou de sécurité.
+
+\section{Objectif et Proposition de Valeur}
+\texttt{multiagent-software} implémente une \textbf{usine logicielle autonome} capable de transformer une description en langage naturel (français ou anglais) en une application complète, testée, sécurisée et conteneurisée. Le système repose sur trois piliers :
+\begin{enumerate}
+  \item \textbf{Un modèle de Machine Learning local à 4 têtes} (\texttt{models/software\_model.joblib}) basé sur Scikit-Learn, offrant une inférence rapide, hors-ligne et reproductible.
+  \item \textbf{Une orchestration séquentielle à 6 agents} autour d'un état partagé typé (\texttt{ProjectState}), dotée d'une boucle arrière de rétroaction réelle.
+  \item \textbf{Une vérification réelle sans simulation} : exécution de \texttt{pytest} en sous-processus isolé et analyse statique AST (Abstract Syntax Tree) conforme à l'OWASP Top 10.
+\end{enumerate}
+
+\section{Répartition des Rôles au Sein du Binôme}
+\begin{table}[h!]
+\centering
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{Membre} & \textbf{Rôle Principal} & \textbf{Responsabilités Techniques} \\
+\midrule
+\textbf{Anas Mouqine} & Chef de projet \& Lead Dev & Architecture globale, orchestrateur (\texttt{MultiAgentOrchestrator}), agents Développeur, UI et DevOps, boucle de rétroaction, Studio Web FastAPI, packaging Python/EXE. \\
+\textbf{Assia Nouaoury} & Lead Data \& ML Engineer & Curation des corpus multi-sources, prétraitement NLP, pipeline d'entraînement Scikit-Learn sans fuite, protocoles de validation holdout et documentation scientifique. \\
+\bottomrule
+\end{tabularx}
+\caption{Répartition des responsabilités du Groupe 19.}
+\end{table}
+
+% ==============================================================================
+% CHAPITRE 2 : ARCHITECTURE DU SYSTÈME MULTI-AGENTS
+% ==============================================================================
+\chapter{Architecture Globale et Pipeline à 6 Agents}
+
+\section{Patron Blackboard (\texttt{ProjectState})}
+Tous les agents héritent de \texttt{BaseAgent} (\texttt{models/agents/base.py}) et communiquent exclusivement via un contrat typé \texttt{ProjectState} (\texttt{models/state.py}). Cet état partagé centralise :
+\begin{itemize}
+  \item Les entrées : \texttt{project\_id}, \texttt{project\_name}, \texttt{user\_prompt}, \texttt{stage}.
+  \item Les artefacts produits : \texttt{cadrage}, \texttt{modele}, \texttt{api\_code}, \texttt{test\_code}, \texttt{test\_results}, \texttt{security\_audit}, \texttt{interface\_code}, \texttt{devops\_config}.
+  \item Le contrôle de rétroaction : \texttt{retry\_count}, \texttt{max\_retries} (plafond à 3), \texttt{history} et \texttt{errors}.
+\end{itemize}
+
+\section{Schéma d'Orchestration et Boucle de Rétroaction}
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[
+  node distance=0.85cm and 0.9cm,
+  agent/.style={rectangle, rounded corners=4pt, draw=AccentBlue, fill=SoftBg, thick, minimum width=3.2cm, minimum height=0.95cm, align=center, font=\small\bfseries},
+  gate/.style={diamond, draw=AccentIndigo, fill=SoftBg, thick, aspect=2.2, align=center, font=\small\bfseries},
+  arrow/.style={-{Stealth[length=2.5mm]}, thick, color=PrimaryNavy}
+]
+\node[agent] (s1) {1. AgentAnalyste\\ \scriptsize\normalfont Cadrage ML + NLP};
+\node[agent, right=of s1] (s2) {2. AgentArchitecte\\ \scriptsize\normalfont Modèle \& Routes};
+\node[agent, right=of s2] (s3) {3. AgentDeveloppeur\\ \scriptsize\normalfont FastAPI + SQLite};
+
+\node[agent, below=1.1cm of s3] (s4a) {4a. AgentTesteur\\ \scriptsize\normalfont Subprocess Pytest};
+\node[agent, left=of s4a] (s4b) {4b. AgentSecurite\\ \scriptsize\normalfont Audit AST OWASP};
+\node[gate, left=of s4b] (gate) {Tests PASS\\ \& Sécurisé ?};
+
+\node[agent, below=1.1cm of gate] (s5) {5. AgentInterfaceUI\\ \scriptsize\normalfont HTML5/CSS/JS + Streamlit};
+\node[agent, right=of s5] (s6) {6. AgentDevOps\\ \scriptsize\normalfont Dockerfile \& Compose};
+
+\draw[arrow] (s1) -- (s2);
+\draw[arrow] (s2) -- (s3);
+\draw[arrow] (s3) -- (s4a);
+\draw[arrow] (s4a) -- (s4b);
+\draw[arrow] (s4b) -- (gate);
+\draw[arrow] (gate) -- node[right, font=\scriptsize\color{SuccessGreen}]{\textbf{Oui}} (s5);
+\draw[arrow] (s5) -- (s6);
+\draw[arrow, dashed, color=red!75!black] (gate.north) |- node[above, near end, font=\scriptsize]{\textbf{Non (retry $\le$ 3)}} (s3.north);
+\end{tikzpicture}
+\caption{Pipeline séquentiel à 6 agents avec boucle arrière d'auto-correction.}
+\end{figure}
+
+\section{Rôle Détaillé des 6 Agents}
+\begin{enumerate}
+  \item \textbf{AgentAnalyste} (\texttt{models/agents/analyste.py}) : Interroge le modèle 4-têtes, arbitre le domaine métier avec \texttt{nlp\_engine.py}, extrait les noms de marque (\texttt{extract\_brand\_name\_from\_prompt}), génère le titre, le slug et le cahier des charges Markdown (\texttt{SPEC.md}).
+  \item \textbf{AgentArchitecte} (\texttt{models/agents/architecte.py}) : Conçoit les schémas d'entités et planifie uniquement les endpoints REST cohérents avec l'archétype et les capacités détectées.
+  \item \textbf{AgentDeveloppeur} (\texttt{models/agents/developpeur.py}) : Synthétise \texttt{main.py} avec évaluation mathématique AST sans \texttt{eval()}, persistance SQLite paramétrée (\texttt{?}), convertisseur 7 devises, graines métier réalistes (\texttt{domain\_profiles.py}) et middleware OWASP (\texttt{X-API-Key}).
+  \item \textbf{AgentTesteur} (\texttt{models/agents/testeur.py}) : Génère \texttt{test\_main.py} adapté aux capacités et exécute réellement \texttt{pytest} dans un dossier temporaire isolé via \texttt{subprocess.run}.
+  \item \textbf{AgentSecurite} (\texttt{models/agents/securite.py}) : Analyse l'AST Python via \texttt{SQLInjectionVisitor} (f-strings, \texttt{\%}, \texttt{.format()}, \texttt{+}, \texttt{+=}, \texttt{?} sans paramètres), \texttt{TypingComplianceVisitor}, détection de secrets en dur et présence de \texttt{BaseModel}.
+  \item \textbf{AgentInterfaceUI} \& \textbf{AgentDevOps} : Génèrent l'interface web (\texttt{public/index.html}, \texttt{styles.css} en pur Vanilla CSS \texttt{:root}, \texttt{app.js}), \texttt{ui\_app.py}, ainsi que \texttt{Dockerfile}, \texttt{docker-compose.yml}, \texttt{requirements.txt} et \texttt{README.md}.
+\end{enumerate}
+
+% ==============================================================================
+% CHAPITRE 3 : MODÈLE IA LOCAL 4-TÊTES ET ENTRAÎNEMENT SANS FUITE
+% ==============================================================================
+\chapter{Modèle ML Propre à 4 Têtes et Méthodologie d'Entraînement}
+
+\section{Architecture Multi-Têtes (\texttt{models/classifier.py})}
+Le classifieur \texttt{SoftwareClassifierModel} vectorise les requêtes via une \texttt{FeatureUnion} combinant des n-grammes de mots \texttt{Word(1,3)} et des n-grammes de caractères intra-mots \texttt{Char\_wb(3,5)} (\texttt{sublinear\_tf=True}, \texttt{strip\_accents="unicode"}). Cette hybridation assure la robustesse face aux fautes de frappe et aux formulations courtes en français et en anglais.
+
+\begin{table}[h!]
+\centering
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{Tête ML} & \textbf{Algorithme} & \textbf{Rôle Prédictif} \\
+\midrule
+\textbf{Head 1} (\texttt{task\_pipeline}) & \texttt{VotingClassifier} (LR + CalibratedLinearSVC + ComplementNB) & Route vers l'un des \textbf{12 archétypes} (\texttt{ALGO\_COMPUTE}, \texttt{SQL\_RELATIONAL}, \texttt{WEB\_SHOWCASE}, \texttt{INTERACTIVE\_CALCULATOR}, \texttt{REST\_API\_CRUD}, etc.). \\
+\textbf{Head 2} (\texttt{domain\_pipeline}) & \texttt{VotingClassifier} (LR + CalibratedLinearSVC) & Identifie le domaine métier fin parmi $\sim$30 secteurs (Université, Santé, Cybersécurité, Finance, etc.). \\
+\textbf{Head 3a} (\texttt{capability\_pipeline}) & \texttt{OneVsRestClassifier(LR)} + \texttt{MultiLabelBinarizer} & Détecte 10 capacités composables (\texttt{has\_unit\_converter}, \texttt{has\_loan\_amortization}, \texttt{has\_sqlite\_persistence}, \texttt{has\_auth\_security}, etc.). \\
+\textbf{Head 3b} (\texttt{security\_pipeline}) & \texttt{LogisticRegression} bilingue & Classe le niveau de risque : \texttt{standard\_owasp} vs \texttt{high\_security\_owasp}. \\
+\textbf{Head 4} (\texttt{EntityCentroidMatcher}) & Similarité cosinus TF-IDF & Apparie l'entité métier la plus proche parmi 25 prototypes (\texttt{Etudiant}, \texttt{Livre}, \texttt{Animal}, etc.). \\
+\bottomrule
+\end{tabularx}
+\caption{Les 4 têtes prédictives de \texttt{SoftwareClassifierModel}.}
+\end{table}
+
+\section{Discipline Anti-Fuite et Validation (\texttt{scripts/train.py})}
+Pour garantir une généralisation réelle sans sur-apprentissage :
+\begin{itemize}
+  \item \textbf{Déduplication et Pondération} : Suppression de tout clonage physique de lignes au profit de \texttt{sample\_weight}, aboutissant à \textbf{3 140 requêtes uniques} réparties sur \textbf{1 683 groupes racines} (\texttt{core\_group}).
+  \item \textbf{Exclusion stricte du Holdout} : Zéro recouvrement entre le corpus d'entraînement et les \textbf{271 prompts} du jeu de test isolé (\texttt{data/eval/holdout\_prompts.json}).
+  \item \textbf{Validation Croisée Groupée} : Utilisation de \texttt{StratifiedGroupKFold(5)} sur \texttt{core\_group} afin qu'aucune paraphrase ne soit partagée entre entraînement et validation.
+\end{itemize}
+
+\begin{keybox}{Résultats de Validation Observés}
+\begin{itemize}
+  \item \textbf{CV Groupée 5 Folds (Champion)} : \textbf{98,45 \%} d'exactitude ($\pm$1,34 \%) et \textbf{97,49 \%} de Macro-F1.
+  \item \textbf{Benchmark Holdout Isolé (271 prompts, 0 fuite)} : Task Head 1 = \textbf{100,00 \%} (Macro-F1 100,00 \%), \texttt{AgentAnalyste} E2E = \textbf{100,00 \%}, Domain Head 2 = \textbf{98,15 \%}, Capabilities F1 = \textbf{88,55 \%}, Sécurité OWASP = \textbf{98,52 \%}.
+\end{itemize}
+\end{keybox}
+
+\section{Apprentissage Actif Continu (\texttt{models/auto\_learner.py})}
+\texttt{AutoLearningEngine} exécute des cycles autonomes (synthétiques ou via Gemini Flash), calcule un score d'alignement composite, ne déclenche le ré-entraînement qu'en cas d'écart ou de doute ML (\texttt{confidence < 0.55}), et applique un \textbf{garde-fou holdout anti-régression} (rollback automatique si l'exactitude ou le F1 sur le holdout diminue).
+
+% ==============================================================================
+% CHAPITRE 4 : INTERFACES, PACKAGING ET VALIDATION
+% ==============================================================================
+\chapter{Interfaces Studio, Packaging et Résultats Globaux}
+
+\section{Interfaces Utilisateur}
+Le projet expose deux interfaces complémentaires :
+\begin{itemize}
+  \item \textbf{Studio Web FastAPI (\texttt{http://127.0.0.1:8000})} : Workbench sombre en HTML5/Vanilla CSS/JS (\texttt{app/static/}) affichant le graphe DAG des 6 agents, la prévisualisation en direct (\texttt{iframe}), les onglets de code et le journal d'audit.
+  \item \textbf{Dashboard Streamlit (\texttt{http://localhost:8501})} : Cockpit à deux onglets (\texttt{ui/app.py}) dédiés à la génération multi-agents et au pilotage de l'auto-apprentissage continu.
+\end{itemize}
+
+\section{Packaging Python et Installateur Windows (.exe)}
+Afin de faciliter le déploiement hors environnement de développement :
+\begin{itemize}
+  \item \textbf{Paquet Python} : \texttt{pyproject.toml} et \texttt{MANIFEST.in} génèrent \texttt{multiagent\_software-1.0.0-py3-none-any.whl} et l'archive source \texttt{.tar.gz} avec les points d'entrée CLI \texttt{multiagent-studio} et \texttt{multiagent-train}.
+  \item \textbf{Exécutable Windows \& Installateur} : \texttt{packaging/multiagent\_studio.spec} (PyInstaller) et \texttt{packaging/installer.iss} (Inno Setup 6) produisent \texttt{MultiAgentStudio.exe} (incluant l'exécution interne de \texttt{pytest} via \texttt{--run-pytest-internal}) et l'installateur \texttt{MultiAgentStudio-Setup-1.0.0.exe}.
+\end{itemize}
+
+\section{Bilan des Tests Automatisés}
+L'exécution complète de la suite de tests (\texttt{python -m pytest -v}) valide \textbf{95 tests réussis} (couvrant les 12 archétypes, le cadrage, l'environnement, le modèle ML, l'orchestrateur, l'audit de sécurité AST et le packaging) sans aucun échec.
+
+% ==============================================================================
+% CHAPITRE 5 : CONCLUSION
+% ==============================================================================
+\chapter{Conclusion et Perspectives}
+
+Ce projet démontre qu'il est possible de concevoir une usine logicielle multi-agents \textbf{fiable, sécurisée et autonome localement}, en combinant un classifieur Scikit-Learn multi-têtes rigoureusement évalué sans fuite de données, une orchestration structurée par contrat \texttt{ProjectState} et une double boucle de vérification réelle (\texttt{pytest} en sous-processus + audit AST OWASP).
+
+\textbf{Perspectives d'évolution :}
+\begin{itemize}
+  \item Extension vers la génération de microservices multi-fichiers et bases PostgreSQL.
+  \item Enrichissement continu du corpus via des cycles supervisés d'apprentissage actif.
+  \item Intégration d'une chaîne CI/CD automatisée pour la publication des paquets et binaires.
+\end{itemize}
+
+\end{document}

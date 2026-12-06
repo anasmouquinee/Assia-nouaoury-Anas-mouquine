@@ -1,0 +1,7 @@
+include README.md
+include CONSTRAINTS.md
+include requirements.txt
+include models/software_model.joblib
+recursive-include app/static *
+recursive-include data *.json *.csv *.jsonl
+recursive-include docs/cadrage *.md

@@ -106,7 +106,11 @@ class MultiAgentOrchestrator:
         # 1. Cadrage
         cadrage_dir = target_dir / "docs" / "cadrage"
         cadrage_dir.mkdir(parents=True, exist_ok=True)
-        (cadrage_dir / "SPEC.md").write_text(state["cadrage"].get("markdown_spec", ""), encoding="utf-8")
+        spec_text = (
+            state.get("cadrage", {}).get("markdown_spec")
+            or state.get("artifacts", {}).get("01_cadrage_spec.md", "")
+        )
+        (cadrage_dir / "SPEC.md").write_text(spec_text, encoding="utf-8")
 
         # 2. Code API
         api_dir = target_dir / "app"

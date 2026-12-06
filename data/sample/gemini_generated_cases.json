@@ -1,0 +1,1485 @@
+[
+  {
+    "prompt": "make a calculatrice",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "make a calculator",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "faire une calculatrice",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "faire une calculette",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "créer une calculatrice en ligne",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "calculatrice en ligne",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "calculette interactive",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "online calculator web app",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "build a digital arithmetic calculator",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "créer un outil de calcul arithmétique",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "calculatrice avec pavé tactile et historique",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "scientific calculator web application",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "mortgage and loan payment calculator",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_loan_amortization"
+    ]
+  },
+  {
+    "prompt": "calculateur de mensualité de prêt immobilier",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_loan_amortization"
+    ]
+  },
+  {
+    "prompt": "currency and unit conversion calculator",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_unit_converter"
+    ]
+  },
+  {
+    "prompt": "tip calculator with bill split",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_unit_converter"
+    ]
+  },
+  {
+    "prompt": "calculateur de pourboire et partage d'addition",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_unit_converter"
+    ]
+  },
+  {
+    "prompt": "BMI and calorie deficit calculator",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_bmi_metrics"
+    ]
+  },
+  {
+    "prompt": "calculateur IMC et métabolisme basal",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_bmi_metrics"
+    ]
+  },
+  {
+    "prompt": "web calculator to evaluate math expressions safely",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "application de calculatrice simple et rapide",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "créer un widget de calculatrice responsive",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "make a todo app",
+    "task_type": "INTERACTIVE_TODO",
+    "architecture_pattern": "FastAPI_Pydantic_VanillaUI",
+    "domain": "Productivité & Gestion de Tâches",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "make a todo list",
+    "task_type": "INTERACTIVE_TODO",
+    "architecture_pattern": "FastAPI_Pydantic_VanillaUI",
+    "domain": "Productivité & Gestion de Tâches",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "créer une application todo list",
+    "task_type": "INTERACTIVE_TODO",
+    "architecture_pattern": "FastAPI_Pydantic_VanillaUI",
+    "domain": "Productivité & Gestion de Tâches",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "gestionnaire de tâches interactif",
+    "task_type": "INTERACTIVE_TODO",
+    "architecture_pattern": "FastAPI_Pydantic_VanillaUI",
+    "domain": "Productivité & Gestion de Tâches",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "build a task manager with priorities and filter status",
+    "task_type": "INTERACTIVE_TODO",
+    "architecture_pattern": "FastAPI_Pydantic_VanillaUI",
+    "domain": "Productivité & Gestion de Tâches",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_search_filter"
+    ]
+  },
+  {
+    "prompt": "créer une checklist kanban pour organiser ses tâches",
+    "task_type": "INTERACTIVE_TODO",
+    "architecture_pattern": "FastAPI_Pydantic_VanillaUI",
+    "domain": "Productivité & Gestion de Tâches",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_kanban_board"
+    ]
+  },
+  {
+    "prompt": "todo list with add toggle delete and filter",
+    "task_type": "INTERACTIVE_TODO",
+    "architecture_pattern": "FastAPI_Pydantic_VanillaUI",
+    "domain": "Productivité & Gestion de Tâches",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_search_filter"
+    ]
+  },
+  {
+    "prompt": "application de suivi des tâches quotidiennes",
+    "task_type": "INTERACTIVE_TODO",
+    "architecture_pattern": "FastAPI_Pydantic_VanillaUI",
+    "domain": "Productivité & Gestion de Tâches",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "sprint task board with backlog and completed tasks",
+    "task_type": "INTERACTIVE_TODO",
+    "architecture_pattern": "FastAPI_Pydantic_VanillaUI",
+    "domain": "Productivité & Gestion de Tâches",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_kanban_board"
+    ]
+  },
+  {
+    "prompt": "tableau kanban interactif pour équipe",
+    "task_type": "INTERACTIVE_TODO",
+    "architecture_pattern": "FastAPI_Pydantic_VanillaUI",
+    "domain": "Productivité & Gestion de Tâches",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_kanban_board"
+    ]
+  },
+  {
+    "prompt": "habit tracker and daily checklist app",
+    "task_type": "REST_API_CRUD",
+    "architecture_pattern": "FastAPI_Pydantic_SQLite",
+    "domain": "Santé, Sport & Habitudes",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "liste de tâches personnelles avec dates d'échéance",
+    "task_type": "INTERACTIVE_TODO",
+    "architecture_pattern": "FastAPI_Pydantic_VanillaUI",
+    "domain": "Productivité & Gestion de Tâches",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "make a website for calculating total of lines in a dataset",
+    "task_type": "DATASET_ANALYZER",
+    "architecture_pattern": "FastAPI_DatasetEngine_VanillaUI",
+    "domain": "Data Science & Analyse de Données",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "make a website for calculating total of lignes in a dataset",
+    "task_type": "DATASET_ANALYZER",
+    "architecture_pattern": "FastAPI_DatasetEngine_VanillaUI",
+    "domain": "Data Science & Analyse de Données",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "build an application to upload a dataset and count total rows",
+    "task_type": "DATASET_ANALYZER",
+    "architecture_pattern": "FastAPI_DatasetEngine_VanillaUI",
+    "domain": "Data Science & Analyse de Données",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "create a CSV dataset line counter and data quality checker",
+    "task_type": "DATASET_ANALYZER",
+    "architecture_pattern": "FastAPI_DatasetEngine_VanillaUI",
+    "domain": "Data Science & Analyse de Données",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "développer une application web pour importer un dataset et calculer le nombre de lignes",
+    "task_type": "DATASET_ANALYZER",
+    "architecture_pattern": "FastAPI_DatasetEngine_VanillaUI",
+    "domain": "Data Science & Analyse de Données",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "outil web pour analyser un jeu de données tabulaire avec métriques",
+    "task_type": "DATASET_ANALYZER",
+    "architecture_pattern": "FastAPI_DatasetEngine_VanillaUI",
+    "domain": "Data Science & Analyse de Données",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "compteur de lignes de dataset csv avec aperçu tabulaire",
+    "task_type": "DATASET_ANALYZER",
+    "architecture_pattern": "FastAPI_DatasetEngine_VanillaUI",
+    "domain": "Data Science & Analyse de Données",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "tool to count lines words and columns in dataset or text files",
+    "task_type": "DATASET_ANALYZER",
+    "architecture_pattern": "FastAPI_DatasetEngine_VanillaUI",
+    "domain": "Data Science & Analyse de Données",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "dataset row counter and summary statistics calculator",
+    "task_type": "DATASET_ANALYZER",
+    "architecture_pattern": "FastAPI_DatasetEngine_VanillaUI",
+    "domain": "Data Science & Analyse de Données",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "analyser un fichier CSV calculer le total de lignes et filtrer les valeurs nulles",
+    "task_type": "DATASET_ANALYZER",
+    "architecture_pattern": "FastAPI_DatasetEngine_VanillaUI",
+    "domain": "Data Science & Analyse de Données",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "CSV inspector showing total records empty lines and column data types",
+    "task_type": "DATASET_ANALYZER",
+    "architecture_pattern": "FastAPI_DatasetEngine_VanillaUI",
+    "domain": "Data Science & Analyse de Données",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "create a python algorithm to sort a list using quicksort with pivot selection",
+    "task_type": "ALGO_COMPUTE",
+    "architecture_pattern": "Python_Algorithmic_Module",
+    "domain": "Algorithmes & Calcul Haute Performance",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "implémenter l'algorithme de tri à bulles (bubble sort) en Python avec comptage d'opérations",
+    "task_type": "ALGO_COMPUTE",
+    "architecture_pattern": "Python_Algorithmic_Module",
+    "domain": "Algorithmes & Calcul Haute Performance",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "write a python program to calculate prime numbers up to N using sieve of Eratosthenes",
+    "task_type": "ALGO_COMPUTE",
+    "architecture_pattern": "Python_Algorithmic_Module",
+    "domain": "Algorithmes & Calcul Haute Performance",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "développer un module de tri fusion (merge sort) avec mesure du temps d'exécution en ms",
+    "task_type": "ALGO_COMPUTE",
+    "architecture_pattern": "Python_Algorithmic_Module",
+    "domain": "Algorithmes & Calcul Haute Performance",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "calculer la suite de Fibonacci jusqu'au terme N par programmation dynamique mémoïsée",
+    "task_type": "ALGO_COMPUTE",
+    "architecture_pattern": "Python_Algorithmic_Module",
+    "domain": "Algorithmes & Calcul Haute Performance",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "implement binary search algorithm in python for sorted integer arrays",
+    "task_type": "ALGO_COMPUTE",
+    "architecture_pattern": "Python_Algorithmic_Module",
+    "domain": "Algorithmes & Calcul Haute Performance",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "algorithme de recherche du plus court chemin de Dijkstra avec tas binaire",
+    "task_type": "ALGO_COMPUTE",
+    "architecture_pattern": "Python_Algorithmic_Module",
+    "domain": "Algorithmes & Calcul Haute Performance",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "résoudre le problème du sac à dos 0/1 par programmation dynamique",
+    "task_type": "ALGO_COMPUTE",
+    "architecture_pattern": "Python_Algorithmic_Module",
+    "domain": "Algorithmes & Calcul Haute Performance",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "create an algorithm to detect cycles in a directed graph using DFS",
+    "task_type": "ALGO_COMPUTE",
+    "architecture_pattern": "Python_Algorithmic_Module",
+    "domain": "Algorithmes & Calcul Haute Performance",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "calculer la distance d'édition de Levenshtein entre deux chaînes de caractères",
+    "task_type": "ALGO_COMPUTE",
+    "architecture_pattern": "Python_Algorithmic_Module",
+    "domain": "Algorithmes & Calcul Haute Performance",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "implémenter un arbre binaire de recherche AVL avec rotations d'équilibrage",
+    "task_type": "ALGO_COMPUTE",
+    "architecture_pattern": "Python_Algorithmic_Module",
+    "domain": "Algorithmes & Calcul Haute Performance",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "conception d'un cache LRU en Python avec temps d'accès O(1)",
+    "task_type": "ALGO_COMPUTE",
+    "architecture_pattern": "Python_Algorithmic_Module",
+    "domain": "Algorithmes & Calcul Haute Performance",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": []
+  },
+  {
+    "prompt": "make a tool to query sqlite database and show tables with 3NF relational schema",
+    "task_type": "SQL_RELATIONAL",
+    "architecture_pattern": "SQLite_3NF_Relational_Schema",
+    "domain": "Bases de Données Relationnelles & SQL",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "créer une console interactive pour exécuter des requêtes SQL SELECT sur SQLite",
+    "task_type": "SQL_RELATIONAL",
+    "architecture_pattern": "SQLite_3NF_Relational_Schema",
+    "domain": "Bases de Données Relationnelles & SQL",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "build an SQLite relational database query tool with foreign keys and schema explorer",
+    "task_type": "SQL_RELATIONAL",
+    "architecture_pattern": "SQLite_3NF_Relational_Schema",
+    "domain": "Bases de Données Relationnelles & SQL",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "développer une interface pour interroger une base relationnelle SQLite normalisée 3NF",
+    "task_type": "SQL_RELATIONAL",
+    "architecture_pattern": "SQLite_3NF_Relational_Schema",
+    "domain": "Bases de Données Relationnelles & SQL",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "créer un schéma SQL avec tables etudiant, cours et notes reliées par clés étrangères",
+    "task_type": "SQL_RELATIONAL",
+    "architecture_pattern": "SQLite_3NF_Relational_Schema",
+    "domain": "Bases de Données Relationnelles & SQL",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "modéliser une base relationnelle SQLite pour bibliothèque avec livres et emprunts en 3NF",
+    "task_type": "SQL_RELATIONAL",
+    "architecture_pattern": "SQLite_3NF_Relational_Schema",
+    "domain": "Bases de Données Relationnelles & SQL",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "concevoir la base de données d'un hôpital avec patients, consultations et médecins en 3NF",
+    "task_type": "SQL_RELATIONAL",
+    "architecture_pattern": "SQLite_3NF_Relational_Schema",
+    "domain": "Bases de Données Relationnelles & SQL",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "SQL query studio to inspect tables, run joins and export query records",
+    "task_type": "SQL_RELATIONAL",
+    "architecture_pattern": "SQLite_3NF_Relational_Schema",
+    "domain": "Bases de Données Relationnelles & SQL",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "schéma relationnel SQLite pour e-commerce avec commandes clients et articles",
+    "task_type": "SQL_RELATIONAL",
+    "architecture_pattern": "SQLite_3NF_Relational_Schema",
+    "domain": "Bases de Données Relationnelles & SQL",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "relational database design for hotel room reservations with check-in and check-out dates",
+    "task_type": "SQL_RELATIONAL",
+    "architecture_pattern": "SQLite_3NF_Relational_Schema",
+    "domain": "Bases de Données Relationnelles & SQL",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "créer une API REST FastAPI de gestion des étudiants avec notes et filières",
+    "task_type": "REST_API_CRUD",
+    "architecture_pattern": "FastAPI_Pydantic_SQLite",
+    "domain": "Système d'Information Universitaire",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "build a REST API for university students with gpa calculation and courses",
+    "task_type": "REST_API_CRUD",
+    "architecture_pattern": "FastAPI_Pydantic_SQLite",
+    "domain": "Système d'Information Universitaire",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "créer une API de gestion de stock e-commerce avec produits et seuils d'alerte",
+    "task_type": "REST_API_CRUD",
+    "architecture_pattern": "FastAPI_Pydantic_SQLite",
+    "domain": "Commerce & Gestion de Stocks",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "build an inventory management system with products and suppliers",
+    "task_type": "REST_API_CRUD",
+    "architecture_pattern": "FastAPI_Pydantic_SQLite",
+    "domain": "Commerce & Gestion de Stocks",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "créer une API de bibliothèque avec gestion des livres, adhérents et emprunts",
+    "task_type": "REST_API_CRUD",
+    "architecture_pattern": "FastAPI_Pydantic_SQLite",
+    "domain": "Culture & Gestion de Bibliothèque",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "build a REST API for veterinary clinic with animals, appointments and vaccines",
+    "task_type": "REST_API_CRUD",
+    "architecture_pattern": "FastAPI_Pydantic_SQLite",
+    "domain": "Santé & Soins Médicaux",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "créer une API de réservation de chambres d'hôtel avec dates et disponibilités",
+    "task_type": "REST_API_CRUD",
+    "architecture_pattern": "FastAPI_Pydantic_SQLite",
+    "domain": "Hôtellerie & Tourisme",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "FastAPI backend for real estate properties with price and city filters",
+    "task_type": "REST_API_CRUD",
+    "architecture_pattern": "FastAPI_Pydantic_SQLite",
+    "domain": "Immobilier & Logement",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_search_filter",
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "système backend de gestion de parc automobile avec alertes de maintenance",
+    "task_type": "REST_API_CRUD",
+    "architecture_pattern": "FastAPI_Pydantic_SQLite",
+    "domain": "Transport & Logistique",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "API de recrutement RH pour candidatures, entretiens et scoring des profils",
+    "task_type": "REST_API_CRUD",
+    "architecture_pattern": "FastAPI_Pydantic_SQLite",
+    "domain": "Ressources Humaines & Recrutement",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "créer un site web vitrine moderne avec section hero pour une agence digitale",
+    "task_type": "WEB_SHOWCASE",
+    "architecture_pattern": "FastAPI_HTML5_VanillaCSS",
+    "domain": "Web & Communication Digitale",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_contact_form"
+    ]
+  },
+  {
+    "prompt": "build an interactive showcase website for a tech startup with team and contact form",
+    "task_type": "WEB_SHOWCASE",
+    "architecture_pattern": "FastAPI_HTML5_VanillaCSS",
+    "domain": "Web & Communication Digitale",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_contact_form"
+    ]
+  },
+  {
+    "prompt": "site internet élégant pour restaurant gastronomique avec menu et réservation",
+    "task_type": "WEB_SHOWCASE",
+    "architecture_pattern": "FastAPI_HTML5_VanillaCSS",
+    "domain": "Restauration & Gastronomie",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_contact_form"
+    ]
+  },
+  {
+    "prompt": "portfolio interactif pour architecte avec galerie de projets et formulaire",
+    "task_type": "WEB_SHOWCASE",
+    "architecture_pattern": "FastAPI_HTML5_VanillaCSS",
+    "domain": "Web & Communication Digitale",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_contact_form"
+    ]
+  },
+  {
+    "prompt": "showcase landing page for a mobile application with download CTA",
+    "task_type": "WEB_SHOWCASE",
+    "architecture_pattern": "FastAPI_HTML5_VanillaCSS",
+    "domain": "Web & Communication Digitale",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_contact_form"
+    ]
+  },
+  {
+    "prompt": "site vitrine pour cabinet dentaire avec équipe médicale et horaires d'ouverture",
+    "task_type": "WEB_SHOWCASE",
+    "architecture_pattern": "FastAPI_HTML5_VanillaCSS",
+    "domain": "Santé & Soins Médicaux",
+    "source": "combinatorial_benchmark",
+    "security_tier": "standard_owasp",
+    "capabilities": [
+      "has_contact_form"
+    ]
+  },
+  {
+    "prompt": "make a calculatrice avec historique des calculs et gestion des décimales précises",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": []
+  },
+  {
+    "prompt": "Build a modern interactive mortgage and amortization calculator using React and Tailwind CSS. It needs to support fixed and variable interest rates, extra principal payments, monthly amortization schedules with downloadable CSV export, and dynamic charts for total interest vs principal.",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Finance & Real Estate",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_charts",
+      "has_loan_amortization"
+    ]
+  },
+  {
+    "prompt": "Je veux une calculette web de santé (IMC, Besoins Caloriques Journaliers / TDEE, et Calculateur de Macronutriments) responsive en HTML/CSS/JS pur. L'application doit permettre de choisir les unités (métrique/impérial), enregistrer les profils en WebStorage local et afficher des jauges visuelles des résultats.",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Santé & Bien-être",
+    "security_tier": "client_side_privacy",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_bmi_metrics",
+      "has_unit_converter"
+    ]
+  },
+  {
+    "prompt": "Create a web-based scientific calculator supporting trigonometric functions, logarithms, matrix operations, and expression parsing with syntax highlighting. Include backspace, keyboard entry support, and error state handling for division by zero or invalid syntax.",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_unit_converter"
+    ]
+  },
+  {
+    "prompt": "calculette web pour le pourboire et la séparation d'addition (tip & bill splitter) avec conversion de devises instantanée",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Utilitaires & Conversion",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_unit_converter"
+    ]
+  },
+  {
+    "prompt": "Je veux une petite calculette web responsive en HTML/CSS et pure JS avec support de la saisie au clavier et un historique des opérations.",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Web Front-End",
+    "security_tier": "minimal_client_side",
+    "source": "gemini-3.5-flash",
+    "capabilities": []
+  },
+  {
+    "prompt": "Build a comprehensive mortgage and amortization schedule calculator in React. It needs to handle fixed vs variable interest rates, extra principal payments, property tax estimation, and generate a downloadable PDF summary of the repayment timeline.",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Finance & Real Estate",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_loan_amortization"
+    ]
+  },
+  {
+    "prompt": "Crée un calculateur d'IMC et de besoins caloriques journaliers (TDEE/BMR) avec Vue.js. L'utilisateur doit pouvoir saisir sa taille, son poids, son âge, son sexe et son niveau d'activité physique, avec affichage des résultats sous forme de jauge visuelle.",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Santé & Bien-être",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_bmi_metrics"
+    ]
+  },
+  {
+    "prompt": "Design a full-featured scientific calculator web app using TypeScript. Include support for trigonometric functions, logarithms, memory storage (MR, MC, M+), expression parsing via Shunting-yard algorithm, and custom variable definitions.",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Calcul & Moteur Mathématique",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_unit_converter"
+    ]
+  },
+  {
+    "prompt": "make a calculatrice de conversion d'unités (devises avec API temps réel, poids, distances, températures) simple, réactive et optimisée mobile",
+    "task_type": "INTERACTIVE_CALCULATOR",
+    "architecture_pattern": "FastAPI_MathEngine_VanillaUI",
+    "domain": "Utilitaires & Conversion",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_bmi_metrics",
+      "has_unit_converter"
+    ]
+  },
+  {
+    "prompt": "make a simple todo app with interactive completion toggles, priority tags (high, medium, low), and category filtering.",
+    "task_type": "INTERACTIVE_TODO",
+    "architecture_pattern": "FastAPI_Pydantic_VanillaUI",
+    "domain": "Productivité & Gestion de Tâches",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_search_filter"
+    ]
+  },
+  {
+    "prompt": "Crée un gestionnaire de tâches rapide avec tableau Kanban interactif, glisser-déposer pour changer le statut et sauvegarde dans le localStorage.",
+    "task_type": "INTERACTIVE_TODO",
+    "architecture_pattern": "FastAPI_Pydantic_VanillaUI",
+    "domain": "Productivité & Gestion de Tâches",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_kanban_board"
+    ]
+  },
+  {
+    "prompt": "Build an interactive sprint Kanban board supporting custom columns, drag-and-drop cards, subtask checklists with progress bars, priority labels, and dark mode toggle.",
+    "task_type": "INTERACTIVE_TODO",
+    "architecture_pattern": "FastAPI_Pydantic_VanillaUI",
+    "domain": "Agile Project Management",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_kanban_board"
+    ]
+  },
+  {
+    "prompt": "Je veux un tracker d'habitudes quotidiennes (daily habit checklist) interactif : coche des tâches du jour, calcul automatique des séries (streaks), et statistiques hebdomadaires.",
+    "task_type": "REST_API_CRUD",
+    "architecture_pattern": "FastAPI_Pydantic_SQLite",
+    "domain": "Santé, Sport & Habitudes",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_charts",
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "kanban checklist avec tags de priorité, filtre de recherche rapide et bascule d'achèvement immédiat.",
+    "task_type": "INTERACTIVE_TODO",
+    "architecture_pattern": "FastAPI_Pydantic_VanillaUI",
+    "domain": "Productivité & Gestion de Tâches",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_kanban_board",
+      "has_search_filter"
+    ]
+  },
+  {
+    "prompt": "Créer un gestionnaire de tâches simple en HTML/JS interactif avec filtres par priorité et sauvegarde locale.",
+    "task_type": "INTERACTIVE_TODO",
+    "architecture_pattern": "FastAPI_Pydantic_VanillaUI",
+    "domain": "Productivité & Gestion de Tâches",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_search_filter"
+    ]
+  },
+  {
+    "prompt": "make a todo app with drag and drop kanban board and completion toggles",
+    "task_type": "INTERACTIVE_TODO",
+    "architecture_pattern": "FastAPI_Pydantic_VanillaUI",
+    "domain": "Productivité & Gestion de Tâches",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_kanban_board"
+    ]
+  },
+  {
+    "prompt": "Build a single-page daily habit tracker and task manager using FastAPI and plain vanilla JavaScript. Need interactive completion checkboxes, priority color-coding (High, Medium, Low), filter by status (All, Active, Completed), and SQLite backend persistence.",
+    "task_type": "INTERACTIVE_TODO",
+    "architecture_pattern": "FastAPI_Pydantic_VanillaUI",
+    "domain": "Productivité & Gestion de Tâches",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_search_filter"
+    ]
+  },
+  {
+    "prompt": "Développe une application Web de gestion de sprints Kanban interactive avec Flask et HTMX. Il faut pouvoir ajouter des cartes, les déplacer entre les colonnes 'À faire', 'En cours' et 'Terminé', avec tags de priorité et modification rapide.",
+    "task_type": "INTERACTIVE_TODO",
+    "architecture_pattern": "FastAPI_Pydantic_VanillaUI",
+    "domain": "Productivité & Gestion de Tâches",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_kanban_board"
+    ]
+  },
+  {
+    "prompt": "kanban checklist avec sqlite et python, style minimalist dark mode, interactive toggles",
+    "task_type": "INTERACTIVE_TODO",
+    "architecture_pattern": "FastAPI_Pydantic_VanillaUI",
+    "domain": "Productivité & Gestion de Tâches",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_kanban_board"
+    ]
+  },
+  {
+    "prompt": "outil pour compter les lignes d'un fichier CSV et calculer des statistiques rapides sur les colonnes sans tout charger en mémoire.",
+    "task_type": "DATASET_ANALYZER",
+    "architecture_pattern": "FastAPI_DatasetEngine_VanillaUI",
+    "domain": "Data Science & Analyse de Données",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_charts"
+    ]
+  },
+  {
+    "prompt": "dataset row counter tool with instant tabular preview, column data type detection, and basic null count metrics.",
+    "task_type": "DATASET_ANALYZER",
+    "architecture_pattern": "FastAPI_DatasetEngine_VanillaUI",
+    "domain": "Data Engineering",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_charts"
+    ]
+  },
+  {
+    "prompt": "Développe une plateforme web d'inspection et de nettoyage de jeux de données CSV/Parquet. L'application doit afficher une vue tabulaire interactive, calculer les distributions de valeurs, détecter les doublons et permettre d'exporter un rapport de qualité.",
+    "task_type": "DATASET_ANALYZER",
+    "architecture_pattern": "FastAPI_DatasetEngine_VanillaUI",
+    "domain": "Data Science & Analyse de Données",
+    "security_tier": "high_privacy_gdpr",
+    "source": "gemini-3.5-flash",
+    "capabilities": []
+  },
+  {
+    "prompt": "Create a robust web app for calculating total lines, words, bytes, and column summary metrics for large JSONL and CSV files. Include interactive histograms for numerical features and missing value heatmaps.",
+    "task_type": "DATASET_ANALYZER",
+    "architecture_pattern": "FastAPI_DatasetEngine_VanillaUI",
+    "domain": "Big Data & Quality Control",
+    "security_tier": "isolated_sandbox",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_charts"
+    ]
+  },
+  {
+    "prompt": "make a website for calculating total of lines in a dataset with quick data cleaning actions like removing empty rows and dropping redundant columns.",
+    "task_type": "DATASET_ANALYZER",
+    "architecture_pattern": "FastAPI_DatasetEngine_VanillaUI",
+    "domain": "Data Science & Analytics",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": []
+  },
+  {
+    "prompt": "dataset row counter tool",
+    "task_type": "DATASET_ANALYZER",
+    "architecture_pattern": "FastAPI_DatasetEngine_VanillaUI",
+    "domain": "Data Science & Analyse de Données",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": []
+  },
+  {
+    "prompt": "outil pour compter les lignes d'un fichier CSV et afficher un aperçu des colonnes",
+    "task_type": "DATASET_ANALYZER",
+    "architecture_pattern": "FastAPI_DatasetEngine_VanillaUI",
+    "domain": "Data Science & Analyse de Données",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": []
+  },
+  {
+    "prompt": "Create a web-based dataset analyzer that lets users upload large CSV or JSON files to calculate total line and word counts, preview tabular data, and display per-column statistics like missing values and data types.",
+    "task_type": "DATASET_ANALYZER",
+    "architecture_pattern": "FastAPI_DatasetEngine_VanillaUI",
+    "domain": "Data Science & Analyse de Données",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": []
+  },
+  {
+    "prompt": "Créez une application web d'inspection et de nettoyage de données. L'utilisateur importe un dataset (CSV/TSV), l'outil calcule le nombre total de lignes, fournit un aperçu tabulaire interactif et génère des métriques par colonne.",
+    "task_type": "DATASET_ANALYZER",
+    "architecture_pattern": "FastAPI_DatasetEngine_VanillaUI",
+    "domain": "Data Science & Analyse de Données",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": []
+  },
+  {
+    "prompt": "make a website for calculating total of lines in a dataset and showing tabular previews with metrics",
+    "task_type": "DATASET_ANALYZER",
+    "architecture_pattern": "FastAPI_DatasetEngine_VanillaUI",
+    "domain": "Data Science & Analyse de Données",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_charts"
+    ]
+  },
+  {
+    "prompt": "Écris une fonction Python performante pour trouver le plus court chemin dans un graphe orienté pondéré positivement en utilisant l'algorithme de Dijkstra. Le graphe est représenté sous forme de dictionnaire d'adjacence. Inclus la gestion d'une file de priorité avec heapq et gère le cas où aucun chemin n'existe.",
+    "task_type": "ALGO_COMPUTE",
+    "architecture_pattern": "Python_Algorithmic_Module",
+    "domain": "Algorithmes & Calcul Haute Performance",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": []
+  },
+  {
+    "prompt": "Need a clean LRU cache implementation in pure Python using a doubly linked list and a hash map. O(1) get and put operations.",
+    "task_type": "ALGO_COMPUTE",
+    "architecture_pattern": "Python_Algorithmic_Module",
+    "domain": "Algorithmes & Calcul Haute Performance",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": []
+  },
+  {
+    "prompt": "Fais-moi un crible d'Ératosthène rapide en Python pour générer tous les nombres premiers jusqu'à N.",
+    "task_type": "ALGO_COMPUTE",
+    "architecture_pattern": "Python_Algorithmic_Module",
+    "domain": "Algorithmes & Calcul Haute Performance",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": []
+  },
+  {
+    "prompt": "Write a Python module that solves the 0/1 Knapsack problem using dynamic programming. It should take a list of item weights, a list of item values, and a maximum capacity W. Return both the maximum total value attainable and the list of selected item indices.",
+    "task_type": "ALGO_COMPUTE",
+    "architecture_pattern": "Python_Algorithmic_Module",
+    "domain": "Algorithmes & Calcul Haute Performance",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": []
+  },
+  {
+    "prompt": "Implémente une fonction Python pour calculer la distance de Levenshtein entre deux chaînes de caractères. Peux-tu optimiser l'espace mémoire pour qu'elle utilise O(min(m, n)) d'espace au lieu d'une matrice 2D complète ?",
+    "task_type": "ALGO_COMPUTE",
+    "architecture_pattern": "Python_Algorithmic_Module",
+    "domain": "Algorithmes & Calcul Haute Performance",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": []
+  },
+  {
+    "prompt": "Créer un schéma SQLite 3NF pour une clinique médicale avec tables patients, consultations, médecins et ordonnances. Inclure les clés étrangères et quelques requêtes SQL de consultation.",
+    "task_type": "SQL_RELATIONAL",
+    "architecture_pattern": "SQLite_3NF_Relational_Schema",
+    "domain": "Bases de Données Relationnelles & SQL",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "Need a 3NF SQLite schema for a university grading system (students, courses, enrollments, professors, grades) with proper FK constraints and a query to calculate GPA per student.",
+    "task_type": "SQL_RELATIONAL",
+    "architecture_pattern": "SQLite_3NF_Relational_Schema",
+    "domain": "Bases de Données Relationnelles & SQL",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "Je développe une application e-commerce légère et j'ai besoin d'une base de données SQLite entièrement normalisée en 3NF (clients, commandes, articles de commande, stock de produits et paiements). Merci de fournir le script DDL SQL avec les clés étrangères, ON DELETE CASCADE appropriés, ainsi que des exemples de requêtes SQL pour extraire le chiffre d'affaires mensuel et le panier moyen.",
+    "task_type": "SQL_RELATIONAL",
+    "architecture_pattern": "SQLite_3NF_Relational_Schema",
+    "domain": "Bases de Données Relationnelles & SQL",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "Design a 3NF normalized SQLite relational database for an airline flight reservation system. It should model passengers, flights, airports, aircrafts, seat assignments, and ticket bookings. Include primary/foreign key relationships, indexing for quick lookup, and SQL queries to find available seats on a given flight date and generate flight manifests.",
+    "task_type": "SQL_RELATIONAL",
+    "architecture_pattern": "SQLite_3NF_Relational_Schema",
+    "domain": "Bases de Données Relationnelles & SQL",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "Schéma SQLite 3NF complet pour une agence de location de voitures (clients, véhicules, agences, réservations, factures). Ajouter les clés étrangères, contraintes de validation (CHECK) et une requête SQL complexe pour calculer le revenu total généré par chaque véhicule.",
+    "task_type": "SQL_RELATIONAL",
+    "architecture_pattern": "SQLite_3NF_Relational_Schema",
+    "domain": "Bases de Données Relationnelles & SQL",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "sqlite clinic database schema 3nf with foreign keys and query for doctor schedule",
+    "task_type": "SQL_RELATIONAL",
+    "architecture_pattern": "SQLite_3NF_Relational_Schema",
+    "domain": "Bases de Données Relationnelles & SQL",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "Design a fully 3NF normalized SQLite database schema for a flight reservation system. Include tables for Passengers, Flights, Airports, Aircraft, and Bookings with proper foreign key constraints. Provide DDL statements and SQL analytical queries to compute total revenue per route and retrieve passenger booking histories.",
+    "task_type": "SQL_RELATIONAL",
+    "architecture_pattern": "SQLite_3NF_Relational_Schema",
+    "domain": "Bases de Données Relationnelles & SQL",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "Crée un schéma de base de données SQLite en 3NF pour la gestion des notes universitaires (Étudiants, Cours, Enseignants, Inscriptions/Notes). Ajoute les clés étrangères nécessaires et fournis des requêtes SQL interactives pour calculer la moyenne générale (GPA) de chaque étudiant et le taux de réussite par matière.",
+    "task_type": "SQL_RELATIONAL",
+    "architecture_pattern": "SQLite_3NF_Relational_Schema",
+    "domain": "Bases de Données Relationnelles & SQL",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "Need a clean SQLite 3NF schema for a library book loan system with Authors, Books, Members, and Loans. Include foreign keys, indexes, and a SQL query to list active overdue loans with member contact info.",
+    "task_type": "SQL_RELATIONAL",
+    "architecture_pattern": "SQLite_3NF_Relational_Schema",
+    "domain": "Bases de Données Relationnelles & SQL",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "Développe le schéma relationnel SQLite normalisé en 3NF pour une plateforme de location de voitures. Le schéma doit inclure les tables Clients, Véhicules, Agences, Catégories et Réservations avec clés étrangères. Écris également une requête SQL optimisée pour vérifier la disponibilité d'un véhicule dans une agence donnée sur une plage de dates spécifiée.",
+    "task_type": "SQL_RELATIONAL",
+    "architecture_pattern": "SQLite_3NF_Relational_Schema",
+    "domain": "Bases de Données Relationnelles & SQL",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "Je veux créer un service web REST backend avec FastAPI pour gérer les réservations de chambres d'hôtel. Il faut une base SQLite via SQLAlchemy et Pydantic pour la validation. Les endpoints doivent permettre de lire, créer, modifier et supprimer des chambres (numéro, type, prix_par_nuit, disponible). Merci d'inclure la gestion des erreurs HTTP et des validations OWASP de base.",
+    "task_type": "REST_API_CRUD",
+    "architecture_pattern": "FastAPI_Pydantic_SQLite",
+    "domain": "Ingénierie Logicielle & Services Web",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_auth_security",
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "sqlite vet clinic API using fastapi and pydantic. need full crud for pets (id, name, species, age, owner_email) with proper data validation and error responses.",
+    "task_type": "REST_API_CRUD",
+    "architecture_pattern": "FastAPI_Pydantic_SQLite",
+    "domain": "Ingénierie Logicielle & Services Web",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "Salut, fais-moi une API CRUD rapide en FastAPI pour la gestion des étudiants d'une université (nom, prénom, email, promo) avec une base de données SQLite.",
+    "task_type": "REST_API_CRUD",
+    "architecture_pattern": "FastAPI_Pydantic_SQLite",
+    "domain": "Ingénierie Logicielle & Services Web",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "Build a REST API for inventory management using FastAPI, Pydantic v2, and SQLite. The API must support full CRUD operations on inventory items (sku, name, quantity, unit_price, category). Ensure proper HTTP status codes, response models, input sanitization against SQL injection, and exception handlers for 404 Not Found cases.",
+    "task_type": "REST_API_CRUD",
+    "architecture_pattern": "FastAPI_Pydantic_SQLite",
+    "domain": "Ingénierie Logicielle & Services Web",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_search_filter",
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "Crée une API RESTful avec FastAPI et Pydantic pour la gestion d'annonces de biens immobiliers (Real Estate API). La BDD doit être en SQLite local. On doit pouvoir ajouter une propriété, lister avec filtre par prix, lire une propriété spécifique, mettre à jour son statut (disponible/vendu), et la supprimer.",
+    "task_type": "REST_API_CRUD",
+    "architecture_pattern": "FastAPI_Pydantic_SQLite",
+    "domain": "Ingénierie Logicielle & Services Web",
+    "security_tier": "standard_owasp",
+    "source": "gemini-3.5-flash",
+    "capabilities": [
+      "has_search_filter",
+      "has_sqlite_persistence"
+    ]
+  },
+  {
+    "prompt": "make a photo carousel",
+    "task_type": "PHOTO_CAROUSEL",
+    "architecture_pattern": "FastAPI_MediaGallery_VanillaUI",
+    "domain": "Photographie & Médias Numériques",
+    "source": "combinatorial_benchmark",
+    "capabilities": [],
+    "security_tier": "standard_owasp"
+  },
+  {
+    "prompt": "make a website for video carrousel",
+    "task_type": "PHOTO_CAROUSEL",
+    "architecture_pattern": "FastAPI_MediaGallery_VanillaUI",
+    "domain": "Photographie & Médias Numériques",
+    "source": "combinatorial_benchmark",
+    "capabilities": [
+      "has_video_media"
+    ],
+    "security_tier": "standard_owasp"
+  },
+  {
+    "prompt": "galerie photo interactive en carrousel avec miniatures et lecture auto",
+    "task_type": "PHOTO_CAROUSEL",
+    "architecture_pattern": "FastAPI_MediaGallery_VanillaUI",
+    "domain": "Photographie & Médias Numériques",
+    "source": "combinatorial_benchmark",
+    "capabilities": [],
+    "security_tier": "standard_owasp"
+  },
+  {
+    "prompt": "carrousel vidéo interactif avec lecteur MP4 et formulaire d'ajout",
+    "task_type": "PHOTO_CAROUSEL",
+    "architecture_pattern": "FastAPI_MediaGallery_VanillaUI",
+    "domain": "Photographie & Médias Numériques",
+    "source": "combinatorial_benchmark",
+    "capabilities": [
+      "has_video_media"
+    ],
+    "security_tier": "standard_owasp"
+  },
+  {
+    "prompt": "interactive weather dashboard with 5-day forecast",
+    "task_type": "WEATHER_DASHBOARD",
+    "architecture_pattern": "FastAPI_Weather_VanillaUI",
+    "domain": "Météorologie & Climat",
+    "source": "combinatorial_benchmark",
+    "capabilities": [],
+    "security_tier": "standard_owasp"
+  },
+  {
+    "prompt": "tableau de bord météo avec recherche de ville et prévisions climatiques",
+    "task_type": "WEATHER_DASHBOARD",
+    "architecture_pattern": "FastAPI_Weather_VanillaUI",
+    "domain": "Météorologie & Climat",
+    "source": "combinatorial_benchmark",
+    "capabilities": [
+      "has_search_filter"
+    ],
+    "security_tier": "standard_owasp"
+  },
+  {
+    "prompt": "pomodoro focus timer with break cycles",
+    "task_type": "COUNTDOWN_POMODORO",
+    "architecture_pattern": "FastAPI_Pomodoro_VanillaUI",
+    "domain": "Productivité & Gestion du Temps",
+    "source": "combinatorial_benchmark",
+    "capabilities": [],
+    "security_tier": "standard_owasp"
+  },
+  {
+    "prompt": "minuteur pomodoro interactif avec sessions de concentration et pauses",
+    "task_type": "COUNTDOWN_POMODORO",
+    "architecture_pattern": "FastAPI_Pomodoro_VanillaUI",
+    "domain": "Productivité & Gestion du Temps",
+    "source": "combinatorial_benchmark",
+    "capabilities": [],
+    "security_tier": "standard_owasp"
+  },
+  {
+    "prompt": "e-commerce product catalog with interactive shopping cart",
+    "task_type": "ECOMMERCE_CATALOG",
+    "architecture_pattern": "FastAPI_ShopCart_VanillaUI",
+    "domain": "Commerce & Vente en Ligne",
+    "source": "combinatorial_benchmark",
+    "capabilities": [],
+    "security_tier": "standard_owasp"
+  },
+  {
+    "prompt": "boutique en ligne avec catalogue produits et tiroir panier interactif",
+    "task_type": "ECOMMERCE_CATALOG",
+    "architecture_pattern": "FastAPI_ShopCart_VanillaUI",
+    "domain": "Commerce & Vente en Ligne",
+    "source": "combinatorial_benchmark",
+    "capabilities": [],
+    "security_tier": "standard_owasp"
+  },
+  {
+    "prompt": "interactive quiz app with score and timer",
+    "task_type": "QUIZ_APP",
+    "architecture_pattern": "FastAPI_Quiz_VanillaUI",
+    "domain": "Éducation & Quiz Interactif",
+    "source": "combinatorial_benchmark",
+    "capabilities": [],
+    "security_tier": "standard_owasp"
+  },
+  {
+    "prompt": "application qcm en ligne avec explications et score final",
+    "task_type": "QUIZ_APP",
+    "architecture_pattern": "FastAPI_Quiz_VanillaUI",
+    "domain": "Éducation & Quiz Interactif",
+    "source": "combinatorial_benchmark",
+    "capabilities": [],
+    "security_tier": "standard_owasp"
+  },
+  {
+    "prompt": "daily habit tracker with streak counters and progress bars",
+    "task_type": "REST_API_CRUD",
+    "architecture_pattern": "FastAPI_Pydantic_SQLite",
+    "domain": "Santé, Sport & Habitudes",
+    "source": "combinatorial_benchmark",
+    "capabilities": [
+      "has_sqlite_persistence"
+    ],
+    "security_tier": "standard_owasp"
+  }
+]

@@ -1,0 +1,73 @@
+# ==============================================================================
+# .gitignore — Scope Assia Nouaoury (Data, Dataset Curation, NLP & ML Training)
+# ==============================================================================
+# Usage:
+#   1. Copy this file as `.gitignore` in Assia's local working folder/repo.
+#   2. If cloning an existing repo where other files are already tracked by Git,
+#      Git ignores work on untracked files. On a fresh folder/branch push:
+#        git init  (or git rm -r --cached . && git add .)
+#        git status  (verify ONLY Assia's files appear)
+# ==============================================================================
+
+# 1. Ignore everything at repository root by default
+/*
+
+# 2. Allow Data & Datasets (External, Sample, Eval & History)
+!data/
+
+# 3. Allow Data Preparation & ML Training Scripts
+!scripts/
+scripts/*
+!scripts/__init__.py
+!scripts/fetch_curated_data.py
+!scripts/generate_offline_dataset.py
+!scripts/generate_gemini_dataset.py
+!scripts/train.py
+!scripts/auto_learning_loop.py
+
+# 4. Allow Core ML, NLP & Domain Data Modules (excluding Orchestrator/Agents/Binaries)
+!models/
+models/*
+!models/__init__.py
+!models/classifier.py
+!models/nlp_engine.py
+!models/auto_learner.py
+!models/domain_profiles.py
+
+# 5. Allow Assia's Notebook & Documentation Deliverables (fiche-semaine-1)
+!V1-_TP_ML_projet_etudiant (1).ipynb
+!docs/
+docs/*
+!docs/semaine1/
+docs/semaine1/*
+!docs/semaine1/2-dataset.md
+!docs/suivi/
+docs/suivi/*
+!docs/suivi/fiche-semaine-1.md
+
+!semaine1/
+semaine1/*
+!semaine1/2_etat_de_l_art.md
+
+# 6. Always Ignore Secrets, Environments, Caches & Heavy Artifacts
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.env
+mlruns/
+mlflow.db
+*.joblib
+*.db
+*.sqlite
+.pytest_cache/
+dist/
+build/
+output/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

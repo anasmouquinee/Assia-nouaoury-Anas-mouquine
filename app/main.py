@@ -8,8 +8,9 @@ from fastapi.staticfiles import StaticFiles
 from datetime import datetime, timezone
 
 from app.routers.project_router import router as project_router
+from models.runtime_paths import get_bundle_root
 
-STATIC_DIR = Path(__file__).resolve().parent / "static"
+STATIC_DIR = get_bundle_root() / "app" / "static"
 STATIC_DIR.mkdir(parents=True, exist_ok=True)
 
 app = FastAPI(
