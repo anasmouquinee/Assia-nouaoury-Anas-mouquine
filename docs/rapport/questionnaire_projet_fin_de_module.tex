@@ -1,0 +1,388 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{\usepackage[english]{babel}}
+\usepackage[a4paper,margin=2cm,top=2.4cm,bottom=2.2cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{amssymb}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{needspace}
+\newcolumntype{L}[1]{>{\bfseries\raggedright\arraybackslash}p{#1}}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,urlcolor=blue!60!black,linkcolor=black]{hyperref}
+
+\definecolor{navy}{HTML}{1F3864}
+\definecolor{lightnavy}{HTML}{E8EDF6}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.25}
+
+% ---------- En-tete et pied de page ----------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{navy}{Questionnaire de fin de module}}
+\rhead{\small\textcolor{navy}{Développement et déploiement d'applications intelligentes}}
+\cfoot{\small Page \thepage\ sur \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- Titres de section ----------
+\newcommand{\partie}[2]{%
+  \Needspace{9cm}
+  \vspace{8pt}
+  \begin{tcolorbox}[colback=navy,colframe=navy,coltext=white,arc=2pt,boxrule=0pt,
+      left=6pt,right=6pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt]
+    \textbf{\large Partie #1 : #2}
+  \end{tcolorbox}%
+}
+
+% ---------- Zone de reponse : titre, consigne, contenu ----------
+\newcommand{\zone}[3]{%
+  \begin{tcolorbox}[enhanced,colback=white,colframe=navy!70,boxrule=0.6pt,arc=2pt,
+      title={\textbf{#1}\hfill{\footnotesize\itshape #2}},
+      fonttitle=\small,coltitle=navy,colbacktitle=lightnavy,
+      valign=top,nobeforeafter,before skip=4pt,after skip=8pt]
+    #3
+  \end{tcolorbox}\par
+}
+
+% ---------- Champ sur une ligne ----------
+\newcommand{\champ}[2]{\noindent\textbf{#1 :} #2\par\vspace{2pt}}
+
+% ---------- Cases a cocher ----------
+\newcommand{\case}{$\square$\,}
+\newcommand{\coche}{$\boxtimes$\,}
+
+\begin{document}
+
+% =====================================================
+%                    PAGE DE TITRE
+% =====================================================
+\begin{center}
+  {\Large\bfseries\color{navy} Questionnaire de fin de module}\\[4pt]
+  {\large Développement et déploiement d'applications intelligentes}\\[2pt]
+  {\normalsize Projet de fin de module}
+\end{center}
+
+\vspace{2pt}
+\begin{tcolorbox}[colback=lightnavy,colframe=navy!50,boxrule=0.4pt,arc=2pt,left=6pt,right=6pt]
+\textbf{Consignes de remplissage}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt,topsep=2pt]
+  \item Un seul questionnaire par groupe, à remettre avant votre créneau de présentation (15 minutes).
+  \item Répondez de façon précise et concise. Les informations doivent être cohérentes avec votre dépôt GitHub, votre rapport et votre présentation.
+  \item Pour les parties «~recopier~», reprenez le texte tel qu'il figure dans votre rapport, sans le reformuler.
+  \item Tous les liens doivent être \textbf{publics} (accès «~Toute personne disposant du lien~») et testés en navigation privée avant la remise.
+\end{itemize}
+\end{tcolorbox}
+
+\partie{0}{Identification du projet}
+
+\champ{Titre du projet}{Usine Logicielle Multi-Agents et Auto-Apprentissage (Projet N° 20)}
+\champ{Nom du groupe}{Équipe 19}
+\champ{Membre 1 (nom, prénom, matricule)}{Mouqine Anas (\texttt{@anasmouquinee})}
+\champ{Membre 2 (nom, prénom, matricule)}{Nouaoury Assia (\texttt{@nouaoury})}
+\champ{Encadrant(e)}{Prof. A. Larhlimi}
+\champ{Date de remise}{06/12/2026}
+\champ{Créneau de présentation (date et heure)}{}
+
+\vspace{4pt}
+\textbf{Domaine d'application} (cocher) :\quad
+\case Vision par ordinateur \quad
+\coche Traitement du langage naturel \quad
+\case Données tabulaires \quad
+\case Séries temporelles \quad
+\case Audio / parole \quad
+\coche IA générative / agents \quad
+\case Autre : Génie logiciel automatisé
+
+% =====================================================
+\partie{1}{Cahier des charges}
+
+\textit{Recopiez le cahier des charges tel que défini au début du projet. Indiquez ensuite les écarts éventuels.}
+
+\zone{1.1 Cahier des charges (à recopier)}{objectifs, fonctionnalités attendues, contraintes, livrables}{%
+\textbf{Objectif général :} Concevoir et déployer une usine logicielle autonome capable de transformer un besoin utilisateur exprimé en langage naturel (français, anglais ou darija) en une application complète, testée et prête au déploiement, sans dépendre d'une API LLM payante à l'inférence.
+
+\textbf{Fonctionnalités attendues (MVP) :}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt,topsep=2pt]
+  \item Classification supervisée multi-têtes (\texttt{SoftwareClassifierModel}) : archétype applicatif (12 classes), domaine métier (15 domaines), capacités techniques (multi-label) et profil de sécurité OWASP.
+  \item Orchestration séquentielle de 6 agents spécialisés (\texttt{AgentAnalyste}, \texttt{AgentArchitecte}, \texttt{AgentDeveloppeur}, \texttt{AgentTesteur}, \texttt{AgentSecurite}, \texttt{AgentInterfaceUI} + \texttt{AgentDevOps}) autour d'un état partagé \texttt{ProjectState}.
+  \item Boucle d'auto-correction (\texttt{AgentTesteur} via \texttt{pytest} en sous-processus, max 3 itérations) et audit statique AST (\texttt{AgentSecurite}).
+  \item Studio Web FastAPI (\texttt{/api/projects/generate}), prévisualisation live et export ZIP.
+  \item Boucle d'auto-apprentissage continu (\texttt{AutoLearningEngine}) avec garde anti-régression.
+\end{itemize}
+
+\textbf{Contraintes :} Exécution 100\% locale, temps de réponse inférieur à 5 secondes, zéro fuite de données entre entraînement et évaluation (\textit{holdout} strict), couverture de tests automatisés.
+
+\textbf{Livrables :} Code source sur GitHub, modèle entraîné (\texttt{software\_model.joblib}), conteneur Docker, exécutable/installateur Windows, rapport final \LaTeX{} et documentation.
+}
+
+\zone{1.2 Écarts avec la version finale}{fonctionnalités ajoutées, modifiées ou abandonnées, et pourquoi}{%
+\textbf{Ajouts par rapport au cahier des charges initial :}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt,topsep=2pt]
+  \item Intégration de \textbf{MLflow} (suivi des runs, hyperparamètres, métriques et artefact modèle) et \textbf{DVC} (\texttt{dvc.yaml}) pour la reproductibilité MLOps.
+  \item Packaging Windows complet : exécutable PyInstaller (\texttt{MultiAgentStudio.exe}), installateur Inno Setup 6 (\texttt{MultiAgentStudio-Setup-1.0.0.exe}), paquet Python (\texttt{.whl}) et cockpit Streamlit (\texttt{ui/app.py}).
+  \item Extension du corpus à 3\,140 exemples uniques dédupliqués intégrant des benchmarks externes (MBPP, HumanEval, Spider SQL).
+\end{itemize}
+\textbf{Abandons :} Aucun abandon sur le périmètre MVP.
+}
+
+% =====================================================
+\partie{2}{Problématique}
+
+\zone{2.1 Problématique (à recopier)}{formulée sous forme de question}{%
+Comment concevoir et déployer une usine logicielle multi-agents 100\% locale et reproductible, capable de classifier avec précision une intention exprimée en langage naturel, de générer automatiquement le code applicatif, les tests et l'interface associés, tout en garantissant l'absence d'injections SQL via une analyse statique AST et une boucle d'auto-apprentissage sans régression ?
+}
+
+\zone{2.2 Justification et intérêt}{à qui s'adresse la solution ? quel problème concret résout-elle ?}{%
+La solution s'adresse aux développeurs, étudiants, équipes produit et PME souhaitant prototyper rapidement des applications web, API REST ou outils algorithmiques sans coût d'API LLM externe ni fuite de données confidentielles vers le cloud. Elle résout le problème de la fragilité du code généré «~en un coup~» en imposant un pipeline déterministe avec validation \texttt{pytest} réelle et audit de sécurité AST avant livraison.
+}
+
+% =====================================================
+\partie{3}{Schéma synoptique}
+
+\textit{Insérez le schéma synoptique global de votre solution (dessin à la main, image insérée ou figure \LaTeX/TikZ). Il doit faire apparaître le trajet de la donnée, de la source jusqu'à l'utilisateur final.}
+
+\zone{3.1 Schéma synoptique}{blocs, flèches orientées et nom des technologies}{%
+\begin{center}
+\begin{tikzpicture}[
+  node distance=0.55cm and 0.65cm,
+  box/.style={draw=navy,fill=lightnavy,rounded corners=3pt,minimum height=0.85cm,minimum width=2.2cm,align=center,font=\scriptsize\bfseries,text=navy},
+  arr/.style={->,>=Stealth,thick,navy}
+]
+  \node[box] (src) {1. Sources\\[-2pt]{\tiny JSON, MBPP, HumanEval}};
+  \node[box, right=of src] (prep) {2. Prétraitement\\[-2pt]{\tiny Dédup + TF-IDF}};
+  \node[box, right=of prep] (train) {3. Entraînement\\[-2pt]{\tiny Scikit-Learn + MLflow}};
+  \node[box, right=of train] (dvc) {4. Modèle\\[-2pt]{\tiny DVC + .joblib}};
+
+  \node[box, below=0.8cm of dvc] (api) {5. API \& Agents\\[-2pt]{\tiny FastAPI + 6 Agents}};
+  \node[box, left=of api] (test) {6. Qualité\\[-2pt]{\tiny pytest + AST}};
+  \node[box, left=of test] (ui) {7. Interface\\[-2pt]{\tiny Studio Web / Streamlit}};
+  \node[box, left=of ui] (dep) {8. Déploiement\\[-2pt]{\tiny Docker / .exe}};
+
+  \draw[arr] (src) -- (prep);
+  \draw[arr] (prep) -- (train);
+  \draw[arr] (train) -- (dvc);
+  \draw[arr] (dvc) -- (api);
+  \draw[arr] (api) -- (test);
+  \draw[arr] (test) -- (ui);
+  \draw[arr] (ui) -- (dep);
+\end{tikzpicture}
+\end{center}
+}
+
+\textbf{3.2 Contenu du schéma} (cocher ce qui est représenté) :\\
+\coche Source(s) de données \quad
+\coche Prétraitement / nettoyage \quad
+\coche Entraînement du modèle \quad
+\coche Évaluation \quad
+\coche Modèle déployé \quad
+\coche API / back-end \quad
+\coche Interface utilisateur \quad
+\coche Environnement de déploiement (conteneur, cloud, etc.)
+
+\vspace{6pt}
+\textbf{3.3 Légende des blocs}
+
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}p{0.9cm}|X|X|X|}
+\hline
+\rowcolor{lightnavy}
+\textbf{N°} & \textbf{Nom du bloc} & \textbf{Rôle} & \textbf{Technologie / outil} \\ \hline
+1 & Sources de données & Collecte des prompts, cas synthétiques et benchmarks & JSON, MBPP, HumanEval, Spider \\ \hline
+2 & Prétraitement & Déduplication stricte, exclusion holdout, TF-IDF & Python, \texttt{TfidfVectorizer} \\ \hline
+3 & Entraînement \& suivi & Validation croisée 5-folds, sélection champion, logs & Scikit-Learn, MLflow \\ \hline
+4 & Modèle versionné & Reproductibilité du pipeline et sérialisation & DVC (\texttt{dvc.yaml}), \texttt{joblib} \\ \hline
+5 & API \& Orchestration & Inférence 4-têtes et pipeline des 6 agents & FastAPI, Uvicorn, \texttt{ProjectState} \\ \hline
+6 & Qualité \& Sécurité & Exécution réelle des tests et audit AST OWASP & \texttt{pytest}, module \texttt{ast} \\ \hline
+7 & Interface utilisateur & Saisie du besoin, suivi live, export ZIP & HTML/CSS/JS, Streamlit \\ \hline
+8 & Déploiement & Conteneurisation et installateur autonome & Docker Compose, PyInstaller, Inno Setup \\ \hline
+\end{tabularx}
+
+% =====================================================
+\partie{4}{Description du jeu de données (dataset)}
+
+\begin{tabularx}{\linewidth}{|L{5.2cm}|X|}
+\hline
+Nom du dataset & Corpus Multi-Agents Software Factory (interne + benchmarks externes) \\ \hline
+Source (URL ou producteur) & Prompts internes (\texttt{data/sample/}), MBPP (Google Research), HumanEval (OpenAI), Spider (Yale) \\ \hline
+Licence et droits d'usage & Usage académique ; sources externes sous licences libres (Apache-2.0 / MIT / CC-BY-SA) \\ \hline
+Type de données & Texte (spécifications en langage naturel FR/EN/Darija) + étiquettes structurées JSON \\ \hline
+Nombre d'échantillons & 3\,140 exemples uniques dédupliqués (+ 271 prompts \textit{holdout} et 9\,923 prompts sécurité) \\ \hline
+Nombre de variables (features) & Représentation vectorielle TF-IDF Word(1,3) + Char(3,5) (jusqu'à 25\,000 features) \\ \hline
+Variable cible et classes & 4 têtes : Archétype (12 classes), Domaine (15 classes), Capacités (multi-label), Sécurité OWASP \\ \hline
+Répartition entraînement / validation / test & Validation croisée \texttt{StratifiedGroupKFold(5)} sur 3\,140 exemples + \textit{holdout} strict (271 exemples, 0 overlap) \\ \hline
+Taille sur disque & $\sim$15 Mo (corpus JSON/JSONL/CSV) ; modèle sérialisé \texttt{software\_model.joblib} ($\sim$12 Mo) \\ \hline
+Données personnelles ou sensibles ? & \coche Non \quad \case Oui, précisez : \\ \hline
+\end{tabularx}
+
+\vspace{6pt}
+\zone{4.1 Description du contenu}{nature des données, période, unités, exemple d'un échantillon}{%
+Chaque échantillon associe une requête textuelle en langage naturel à quatre étiquettes : \texttt{task\_type}, \texttt{domain}, \texttt{capabilities} et \texttt{security\_profile}. Exemple : \textit{«~Créer une API REST de gestion de bibliothèque avec SQLite~»} $\rightarrow$ \texttt{REST\_API\_CRUD}, \texttt{Culture \& Gestion de Bibliothèque}, \texttt{has\_sqlite\_persistence}, \texttt{standard\_owasp}.
+}
+
+\zone{4.2 Prétraitement appliqué}{nettoyage, valeurs manquantes, normalisation, augmentation, encodage}{%
+Normalisation textuelle, déduplication stricte par clé canonique, exclusion systématique de tout prompt présent dans le jeu \textit{holdout} (0 fuite), regroupement par racine (\texttt{\_stem\_group\_key}) pour \texttt{StratifiedGroupKFold(5)}, et vectorisation hybride TF-IDF Word(1,3) + Char(3,5) avec pondération des classes.
+}
+
+\zone{4.3 Qualité, biais et limites du dataset}{déséquilibre des classes, représentativité, erreurs d'étiquetage}{%
+Déséquilibre initial en faveur de \texttt{ALGO\_COMPUTE} (43,2\% via MBPP/HumanEval), compensé par pondération des échantillons et augmentation ciblée des classes minoritaires. Certaines formulations ambiguës en darija ou multi-domaines restent sensibles au seuil de confiance ML (atténué par le repli NLP).
+}
+
+% =====================================================
+\partie{5}{Ce que réalise l'application}
+
+\zone{5.1 Résumé de l'application}{8 à 10 lignes : entrée, traitement, sortie, utilisateur visé}{%
+L'utilisateur saisit une description textuelle de son besoin logiciel dans le Studio Web FastAPI (ou le cockpit Streamlit). \texttt{AgentAnalyste} exécute le modèle ML 4-têtes (\texttt{SoftwareClassifierModel}) combiné au moteur NLP pour identifier l'archétype (parmi 12), le domaine métier, les capacités et le profil OWASP. \texttt{MultiAgentOrchestrator} transmet ensuite l'état \texttt{ProjectState} à \texttt{AgentArchitecte} (routes REST et schéma), \texttt{AgentDeveloppeur} (génération du code FastAPI/HTML/JS/SQLite), \texttt{AgentTesteur} (exécution réelle de \texttt{pytest} en sous-processus avec boucle de correction max 3 fois), \texttt{AgentSecurite} (audit statique AST anti-injection SQL), \texttt{AgentInterfaceUI} et \texttt{AgentDevOps}. L'application produit un projet complet, prévisualisable en direct et téléchargeable en archive ZIP.
+}
+
+\textbf{5.2 Fiche technique}
+
+\begin{tabularx}{\linewidth}{|L{5.2cm}|X|}
+\hline
+Modèle(s) utilisé(s) & \texttt{SoftwareClassifierModel} : Voting(LogisticRegression + CalibratedLinearSVC + ComplementNB) + TF-IDF Word(1,3)/Char(3,5) \\ \hline
+Bibliothèques et frameworks & FastAPI, Uvicorn, Pydantic, Scikit-Learn, Joblib, Pandas, NumPy, Pytest, Streamlit, MLflow, DVC \\ \hline
+Langage(s) de programmation & Python 3.11+, HTML5, CSS3, JavaScript \\ \hline
+Métrique(s) d'évaluation & Accuracy, Macro-F1 (\texttt{StratifiedGroupKFold(5)} et \textit{holdout}), taux de réussite \texttt{pytest}, score AST OWASP \\ \hline
+Résultats obtenus (valeurs chiffrées) & CV 5-folds : 97,49\% Macro-F1 / 98,45\% Accuracy ; Holdout (271) : 100,00\% Task, 98,15\% Domaine, 88,55\% Capacités F1, 98,52\% OWASP ; 95/95 tests \texttt{pytest} \\ \hline
+Mode de déploiement & Docker Compose (\texttt{docker compose up --build -d}), installateur Windows Inno Setup (\texttt{.exe}), paquet Python (\texttt{.whl}) \\ \hline
+Environnement requis (OS, RAM, GPU) & Windows 10/11 ou Linux, Python 3.11+, 4 Go RAM, CPU uniquement (aucun GPU requis) \\ \hline
+\end{tabularx}
+
+\vspace{6pt}
+\zone{5.3 Fonctionnalités démontrables}{liste de ce qui sera montré pendant la présentation}{%
+\begin{itemize}[leftmargin=14pt,itemsep=1pt,topsep=2pt]
+  \item Génération en direct d'une application complète depuis un prompt en français/anglais/darija sur le Studio Web (\texttt{http://localhost:8000}).
+  \item Visualisation du pipeline des 6 agents, du score de sécurité AST et de l'exécution \texttt{pytest}.
+  \item Suivi des expériences MLflow (\texttt{http://127.0.0.1:5000}) et reproductibilité DVC (\texttt{dvc.yaml}).
+  \item Lancement via l'installateur Windows (\texttt{MultiAgentStudio-Setup-1.0.0.exe}) ou Docker Compose.
+\end{itemize}
+}
+
+% =====================================================
+\partie{6}{Liens à remettre}
+
+\textit{Chaque lien doit être complet (commençant par \texttt{https://}) et accessible sans connexion.}
+
+\begin{tabularx}{\linewidth}{|L{4.4cm}|X|}
+\hline
+Lien du dépôt GitHub & \url{https://github.com/anasmouquinee/Assia-nouaoury-Anas-mouquine} \\ \hline
+Branche ou tag à évaluer & \texttt{main} (version \texttt{v1.0.0}) \\ \hline
+Lien Drive public des vidéos & \\[18pt] \hline
+Lien Drive Démo de l'application & \\[18pt] \hline
+\end{tabularx}
+
+\vspace{6pt}
+\textbf{Autres liens} (à reporter aussi dans le planning de présentation) :
+
+\begin{tabularx}{\linewidth}{|L{4.4cm}|X|}
+\hline
+Lien Drive des exécutables & \\[12pt] \hline
+Lien d'installation de l'application & \url{https://github.com/anasmouquinee/Assia-nouaoury-Anas-mouquine} (voir \texttt{README.md}) \\ \hline
+Lien du rapport & \url{https://github.com/anasmouquinee/Assia-nouaoury-Anas-mouquine/blob/main/docs/rapport/rapport_multiagent_software.pdf} \\ \hline
+Lien de la présentation & \\[12pt] \hline
+\end{tabularx}
+
+\vspace{6pt}
+\textbf{Liste de vérification avant remise} :
+\begin{itemize}[leftmargin=14pt,itemsep=1pt,topsep=2pt,label=$\square$]
+  \item Tous les liens s'ouvrent en navigation privée, sans demande d'autorisation.
+  \item Le dépôt GitHub contient un \texttt{README} avec les étapes d'installation et d'exécution.
+  \item Le dépôt GitHub contient le code source, le fichier des dépendances et la description du dataset (ou le lien pour l'obtenir).
+  \item Les vidéos sont lisibles, avec un son audible, et montrent l'application en fonctionnement.
+  \item Le dossier de démonstration permet de lancer l'application sans modifier le code.
+\end{itemize}
+
+% =====================================================
+\partie{7}{Bilan de l'expérience}
+
+\textbf{7.1 Atteinte des objectifs}
+
+\begin{tabularx}{\linewidth}{|X|c|c|c|}
+\hline
+\rowcolor{lightnavy}
+\textbf{Objectif ou fonctionnalité du cahier des charges} & \textbf{Atteint} & \textbf{Partiel} & \textbf{Non atteint} \\ \hline
+Classification multi-têtes 100\% locale (\texttt{SoftwareClassifierModel}) & \coche & $\square$ & $\square$ \\ \hline
+Orchestration des 6 agents spécialisés (\texttt{MultiAgentOrchestrator}) & \coche & $\square$ & $\square$ \\ \hline
+Validation réelle \texttt{pytest} + audit AST OWASP (\texttt{AgentSecurite}) & \coche & $\square$ & $\square$ \\ \hline
+Studio Web FastAPI, Docker, MLflow, DVC et installateur Windows & \coche & $\square$ & $\square$ \\ \hline
+Couverture complète multilingue darija/arabe sur cas très complexes & $\square$ & \coche & $\square$ \\ \hline
+\end{tabularx}
+
+\vspace{8pt}
+\textbf{7.2 Répartition du travail}
+
+\begin{tabularx}{\linewidth}{|p{4.5cm}|X|c|}
+\hline
+\rowcolor{lightnavy}
+\textbf{Membre} & \textbf{Tâches réalisées} & \textbf{Part (\%)} \\ \hline
+Mouqine Anas & Architecture FastAPI/Studio, modèle ML 4-têtes, \texttt{train.py}, MLflow, DVC, packaging Docker/PyInstaller/Inno Setup, rapport & 50\% \\ \hline
+Nouaoury Assia & \texttt{AgentSecurite} (audit AST OWASP), \texttt{tests/test\_securite.py}, documentation Semaine 1, fiches de suivi, validation qualité & 50\% \\ \hline
+\end{tabularx}
+
+\vspace{8pt}
+\zone{7.3 Difficultés rencontrées et solutions}{techniques, organisationnelles, données}{%
+\textbf{Données :} Déséquilibre initial des classes et risque de fuite entre entraînement et test $\rightarrow$ résolu par déduplication stricte, regroupement par racine (\texttt{StratifiedGroupKFold}) et exclusion totale du \textit{holdout}.\\
+\textbf{Technique :} Erreurs Windows \texttt{schannel} lors du push GitHub et compatibilité MLflow 3.18 file store $\rightarrow$ résolu via \texttt{http.sslBackend=openssl} et \texttt{MLFLOW\_ALLOW\_FILE\_STORE=true}.
+}
+
+\zone{7.4 Ce qui a bien fonctionné}{choix techniques, méthode de travail, outils}{%
+Le choix d'un pipeline hybride TF-IDF + Voting Classifier léger (inférence $<100$ ms sur CPU), la séparation claire des responsabilités via \texttt{ProjectState}, la suite de 95 tests \texttt{pytest} et l'intégration rapide de MLflow/DVC.
+}
+
+\zone{7.5 Compétences acquises}{techniques et transversales}{%
+Conception d'architectures multi-agents, NLP supervisé multi-têtes sans fuite de données, analyse statique AST en Python, MLOps (MLflow, DVC), conteneurisation Docker, packaging Windows (PyInstaller, Inno Setup) et travail collaboratif Git.
+}
+
+\zone{7.6 Limites de la solution et pistes d'amélioration}{ce que vous feriez avec plus de temps}{%
+Génération basée sur des archétypes structurés plutôt que sur un grand modèle de langage génératif libre ; avec plus de temps, nous ajouterions un support optionnel de modèles locaux quantifiés (GGUF/Ollama) pour les cas hors-archétypes et un registre MLflow SQLite distant.
+}
+
+\zone{7.7 Ce que vous feriez différemment}{si vous recommenciez le projet}{%
+Mettre en place DVC et MLflow dès la première semaine du projet et définir un contrat d'interface strict entre les branches Git dès le démarrage.
+}
+
+\Needspace{5cm}
+\textbf{7.8 Auto-évaluation} (entourer ou cocher, de 1 = très faible à 5 = excellent) :
+
+\begin{tabularx}{\linewidth}{|X|c|c|c|c|c|}
+\hline
+\rowcolor{lightnavy}
+\textbf{Critère} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\ \hline
+Qualité technique du projet & $\square$ & $\square$ & $\square$ & $\square$ & \coche \\ \hline
+Qualité des données et de l'évaluation & $\square$ & $\square$ & $\square$ & $\square$ & \coche \\ \hline
+Travail d'équipe & $\square$ & $\square$ & $\square$ & $\square$ & \coche \\ \hline
+Respect des délais & $\square$ & $\square$ & $\square$ & \coche & $\square$ \\ \hline
+Satisfaction globale & $\square$ & $\square$ & $\square$ & $\square$ & \coche \\ \hline
+\end{tabularx}
+
+\vspace{8pt}
+\zone{7.9 Commentaires libres}{sur le module, le projet ou l'encadrement}{%
+Projet très formateur couvrant l'ensemble du cycle de vie d'une application intelligente, de la préparation des données jusqu'au déploiement industriel (Docker, MLOps et exécutable Windows).
+}
+
+% =====================================================
+\partie{8}{Déclaration}
+
+\textbf{Sources et outils d'IA générative utilisés} (le cas échéant, préciser pour quelles tâches) :
+
+\zone{8.1 Déclaration d'usage}{outils, tâches concernées, vérification effectuée}{%
+\textbf{Outils :} Google Gemini (génération de cas d'entraînement synthétiques diversifiés) et assistant de code IA (aide à la structuration, au refactoring et à la rédaction \LaTeX{}).\\
+\textbf{Vérification :} Déduplication stricte, exclusion du \textit{holdout}, relecture complète du code et exécution systématique de \texttt{scripts/train.py} et des 95 tests \texttt{pytest}.
+}
+
+\coche Nous certifions que les informations de ce questionnaire sont exactes et que le travail présenté est celui de notre groupe.
+
+\vspace{14pt}
+\begin{tabularx}{\linewidth}{XXX}
+\textbf{Date :} 06/12/2026 & \textbf{Nom du représentant :} Anas Mouqine & \textbf{Signature :} \textit{A. Mouqine} \\
+\end{tabularx}
+
+\end{document}
